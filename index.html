@@ -4913,22 +4913,38 @@ async function invDelete(id){
 }
 
 // ---- phone camera scanning (reuses the #upcScannerModal pop-up) ----
-// Uses the browser's built-in BarcodeDetector when available (Android Chrome), otherwise a pinned ZXing build loaded on demand (iPhone Safari etc.).
-const INV_ZX_URL='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
-const INV_ZX_SRI='sha384-BzBxP10ZE72aitqj5UMmUsbKFliP/DZqA8Wq+BNNhlIJDGoEd1tpkMYXOg9+n6sB';
-let invCam={target:'inv',running:false,stream:null,timer:null,reader:null,busy:false,last:'',lastSeen:0,count:0,audio:null};
+// Uses the browser's built-in BarcodeDetector when available (Android Chrome), otherwise a pinned ZXing-C++ (WebAssembly)
+// version of the same API, loaded on demand (iPhone Safari etc.).
+const INV_BD_URL='https://cdn.jsdelivr.net/npm/barcode-detector@3.2.5/dist/iife/ponyfill.js';
+const INV_BD_SRI='sha384-8t95xhsUmHRfwPozqKyHSZVz5xUr9iHGElQJnq82cZ1yjKd2hPXuQeKFMVhtcUJd';
+const INV_BD_FORMATS=['upc_a','upc_e','ean_13','ean_8','code_128','itf'];
+let invCam={target:'inv',running:false,stream:null,timer:null,busy:false,last:'',lastSeen:0,count:0,audio:null};
 function invCamInit(){
   const ok=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
   ['invCamBtn','dlCamBtn','invEditCamBtn','invSearchCamBtn'].forEach(id=>{const b=document.getElementById(id);if(b&&ok)b.style.display='';});
 }
-function invLoadZX(){
-  if(window.ZXing)return Promise.resolve();
+function invLoadBD(){
+  if(window.BarcodeDetectionAPI)return Promise.resolve();
   return new Promise((res,rej)=>{
     const s=document.createElement('script');
-    s.src=INV_ZX_URL;s.integrity=INV_ZX_SRI;s.crossOrigin='anonymous';
-    s.onload=res;s.onerror=()=>rej(new Error('Could not load scanner library'));
+    s.src=INV_BD_URL;s.integrity=INV_BD_SRI;s.crossOrigin='anonymous';
+    s.onload=res;s.onerror=()=>{s.remove();rej(new Error('Could not load scanner library'));};
     document.head.appendChild(s);
   });
+}
+async function invMakeDetector(){
+  if('BarcodeDetector' in window){
+    try{
+      const sup=await BarcodeDetector.getSupportedFormats(),fmts=INV_BD_FORMATS.filter(f=>sup.includes(f));
+      if(fmts.includes('upc_a')||fmts.includes('ean_13'))return new BarcodeDetector({formats:fmts});
+    }catch(e){}
+  }
+  await invLoadBD();
+  const det=new window.BarcodeDetectionAPI.BarcodeDetector({formats:INV_BD_FORMATS});
+  // the first detect downloads the decoder; do it now so a failure is reported instead of silently never scanning
+  const blank=document.createElement('canvas');blank.width=blank.height=32;
+  await det.detect(blank);
+  return det;
 }
 function invCamStatus(t){const el=document.getElementById('upcStatus');if(el)el.textContent=t;}
 async function invCamOpen(target){
@@ -4942,33 +4958,21 @@ async function invCamOpen(target){
   try{
     try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){invCam.audio=invCam.audio||new AC();if(invCam.audio.resume)invCam.audio.resume();}}catch(e){}
     const video=document.getElementById('upcVideo');
-    const constraints={video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false};
-    if('BarcodeDetector' in window){
-      let fmts=['upc_a','upc_e','ean_13','ean_8','code_128','itf'];
-      try{const sup=await BarcodeDetector.getSupportedFormats();fmts=fmts.filter(f=>sup.includes(f));}catch(e){}
-      if(fmts.length){
-        const stream=await navigator.mediaDevices.getUserMedia(constraints);
-        if(!invCam.running){stream.getTracks().forEach(t=>t.stop());return;}
-        invCam.stream=stream;video.srcObject=stream;
-        try{await video.play();}catch(e){}
-        const det=new BarcodeDetector({formats:fmts});
-        invCam.timer=setInterval(async()=>{
-          if(invCam.busy||video.readyState<2)return;
-          invCam.busy=true;
-          try{const r=await det.detect(video);if(r.length)invCamHit(r[0].rawValue);}catch(e){}
-          invCam.busy=false;
-        },200);
-        invCamStatus('Point at a barcode');
-        return;
-      }
-    }
-    await invLoadZX();
-    if(!invCam.running)return;
-    const Z=window.ZXing,hints=new Map();
-    hints.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E,Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.CODE_128,Z.BarcodeFormat.ITF]);
-    hints.set(Z.DecodeHintType.TRY_HARDER,true);
-    invCam.reader=new Z.BrowserMultiFormatReader(hints,300);
-    await invCam.reader.decodeFromConstraints(constraints,video,(result)=>{if(result&&invCam.running)invCamHit(result.getText());});
+    const constraints={video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false};
+    const stream=await navigator.mediaDevices.getUserMedia(constraints);
+    if(!invCam.running){stream.getTracks().forEach(t=>t.stop());return;}
+    invCam.stream=stream;video.srcObject=stream;
+    try{await video.play();}catch(e){}
+    invCamStatus('Loading scanner…');
+    const det=await invMakeDetector();
+    if(!invCam.running||invCam.stream!==stream)return; // closed (or reopened) while loading
+    invCam.busy=false;
+    invCam.timer=setInterval(async()=>{
+      if(invCam.busy||video.readyState<2)return;
+      invCam.busy=true;
+      try{const r=await det.detect(video);if(r.length&&invCam.running&&invCam.stream===stream)invCamHit(r[0].rawValue);}catch(e){}
+      invCam.busy=false;
+    },200);
     invCamStatus('Point at a barcode');
   }catch(e){
     console.error('camera',e);
@@ -5018,7 +5022,6 @@ function invCamFeedback(){
 function invCamClose(){
   invCam.running=false;
   if(invCam.timer){clearInterval(invCam.timer);invCam.timer=null;}
-  if(invCam.reader){try{invCam.reader.reset();}catch(e){}invCam.reader=null;}
   if(invCam.stream){invCam.stream.getTracks().forEach(t=>t.stop());invCam.stream=null;}
   const v=document.getElementById('upcVideo');
   if(v){try{v.pause();}catch(e){}v.srcObject=null;}
