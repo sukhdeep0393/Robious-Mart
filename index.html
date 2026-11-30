@@ -802,7 +802,7 @@
       <button class="inv-sub active" data-v="scan" onclick="invView('scan')">Scan</button>
       <button class="inv-sub" data-v="items" onclick="invView('items')">Items</button>
       <button class="inv-sub" data-v="order" onclick="invView('order')">Order list</button>
-      <button class="inv-sub" data-v="opened" id="invOpenedTab" style="display:none" onclick="invView('opened')">Opened <span class="badge" id="invOpenedCnt" style="display:none;background:var(--blue-light);color:var(--blue)"></span></button>
+      <button class="inv-sub" data-v="opened" id="invOpenedTab" style="display:none" onclick="invView('opened')">Totals <span class="badge" id="invOpenedCnt" style="display:none;background:var(--blue-light);color:var(--blue)"></span></button>
       <button class="inv-sub" data-v="flags" onclick="invView('flags')">Flags <span class="badge bred" id="invCnt" style="display:none"></span></button>
     </div>
 
@@ -895,13 +895,14 @@
       </div>
     </div>
 
-    <!-- OPENED CASES / CARTONS (operator) -->
+    <!-- MONTHLY RECEIVED / OPENED CASES & CARTONS (operator) -->
     <div class="inv-view" id="invV-opened" style="display:none">
       <div class="card">
         <div class="sh2">
-          <div class="ct" style="margin:0">📦 Opened cases &amp; cartons</div>
+          <div class="ct" style="margin:0">📦 Cases &amp; cartons</div>
           <input type="month" id="invOpenedMonth" onchange="loadInvOpened()" style="width:auto;padding:6px 8px;font-size:13px" />
         </div>
+        <div id="invTotTiles" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"></div>
         <div id="invOpenedSummary"></div>
         <div id="invOpenedList"></div>
       </div>
@@ -4340,6 +4341,7 @@ const invOpenCats=new Set(); // categories expanded on the Items list (all start
 let invItems=[], invMap={}, invMode='count', invSess=[], invPending='', invOutLog=[], invCurView='scan';
 
 let invOpenLog=[]; // cases / cartons opened this session (for Undo)
+let invRecvLog=[]; // receipts saved from the Scan view this session (for Undo)
 let invNewTarget='inv'; // where a newly-created/linked barcode goes: 'inv' (Scan view) or 'dl' (delivery form)
 function invEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 // UPC-A (12) and EAN-13 (13) differ by a leading zero; compare without leading zeros
@@ -4378,7 +4380,7 @@ async function loadInvItems(){
   }catch(e){console.error('loadInvItems',e);toast('Could not load inventory items');}
 }
 function invLogEntry(it,type,loc,qty,before,after){
-  return {itemId:it.id,name:it.name||'',type,loc:loc||'',qty,before,after,by:(CU&&CU.name)||'',date:localDate(),ts:window.F.serverTimestamp()};
+  return {itemId:it.id,name:it.name||'',cat:it.category||'',type,loc:loc||'',qty,before,after,by:(CU&&CU.name)||'',date:localDate(),ts:window.F.serverTimestamp()};
 }
 
 // ---- navigation ----
@@ -4510,12 +4512,13 @@ function invRenderSess(){
     return;
   }
   ttl.textContent=invMode==='count'?'Counting':'Receiving';
-  if(!invSess.length){el.innerHTML='<div class="empty"><div class="ei">📷</div>Scan items to start</div>';foot.innerHTML='';return;}
+  const recent=invMode==='receive'?invRecvHtml():'';
+  if(!invSess.length){el.innerHTML='<div class="empty"><div class="ei">📷</div>Scan items to start</div>';foot.innerHTML=recent;return;}
   el.innerHTML=invSess.map(r=>{
     const it=invItems.find(x=>x.id===r.id);if(!it)return'';
     return `<div class="irow"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">${invEsc(it.name)}</div><div style="font-size:11px;color:var(--text3)">In stock: ${invTotal(it)} ${invUnitWord(it,invTotal(it))}</div></div><input type="number" class="inv-qty" min="0" value="${r.qty}" oninput="invSetQty('${r.id}',this.value)" /><button class="bdsm" onclick="invRemoveRow('${r.id}')">✕</button></div>`;
   }).join('');
-  foot.innerHTML=`<button class="btn bprimary" id="invSaveBtn" style="margin-top:12px" onclick="invSave()">${invMode==='count'?'Save count':'Save received'} (${invSess.length} item${invSess.length>1?'s':''})</button>`;
+  foot.innerHTML=`<button class="btn bprimary" id="invSaveBtn" style="margin-top:12px" onclick="invSave()">${invMode==='count'?'Save count':'Save received'} (${invSess.length} item${invSess.length>1?'s':''})</button>`+recent;
 }
 
 async function invSave(){
@@ -4527,7 +4530,7 @@ async function invSave(){
   try{
     const rows=invSess.slice();
     for(let i=0;i<rows.length;i+=200){
-      const b=window.F.writeBatch(window.db);
+      const b=window.F.writeBatch(window.db),saved=[];
       rows.slice(i,i+200).forEach(r=>{
         const it=invItems.find(x=>x.id===r.id);if(!it)return;
         const q=Math.max(0,Math.round(Number(r.qty)||0));
@@ -4546,10 +4549,13 @@ async function invSave(){
           if(out){upd.outAt=date;upd.outBy=(CU&&CU.name)||'';}
         }
         b.update(sd('inventoryItems',it.id),upd);
-        b.set(window.F.doc(sc('inventoryLog')),invLogEntry(it,invMode,'',q,before,after));
+        const logRef=window.F.doc(sc('inventoryLog'));
+        b.set(logRef,invLogEntry(it,invMode,'',q,before,after));
+        if(invMode==='receive')saved.push({logId:logRef.id,name:it.name||'',cat:it.category||'',qty:q,undone:false,time:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})});
         applied.push({it,q,out});
       });
       await b.commit();
+      invRecvLog.unshift(...saved);
     }
     applied.forEach(a=>{if(invMode==='count'){a.it.back=a.q;a.it.front=0;a.it.lastCountedAt=date;}else a.it.back=(Number(a.it.back)||0)+a.q;a.it.out=a.out;});
     invSess=[];
@@ -4583,6 +4589,61 @@ async function invUndoOut(id){
     await b.commit();
     it.out=false;toast('Out flag cleared');invRenderSess();
   }catch(e){console.error(e);toast('Error');}
+}
+
+// ---- undo a receipt saved from the Scan view ----
+// (stock added through a delivery log is reversed by deleting that delivery)
+function invRecvHtml(){
+  if(!invRecvLog.length)return '';
+  return '<div class="inv-cat" style="margin-top:14px">Saved this session</div>'+invRecvLog.map(r=>`<div class="irow"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;${r.undone?'text-decoration:line-through;color:var(--text3)':''}">${invEsc(r.name)}</div><div style="font-size:11px;color:var(--text3)">${r.qty} ${invUnitWord({category:r.cat},r.qty)} · ${invEsc(r.time)}</div></div>${r.undone?'<span class="badge">undone</span>':`<button class="bsm" onclick="invUndoReceive('${r.logId}')">Undo</button>`}</div>`).join('');
+}
+let invUndoBusy=false;
+async function invUndoReceive(logId){
+  if(invUndoBusy)return;
+  invUndoBusy=true;
+  const F=window.F;
+  try{
+    // read fresh: another device may have undone it, counted the item or changed its stock
+    const snap=await F.getDoc(sd('inventoryLog',logId));
+    const r=snap.exists()?snap.data():null;
+    if(!r||r.type!=='receive'||r.deliveryId){toast('This entry can’t be undone here');return;}
+    if(r.undone){invMarkUndone(logId,r.undoneBy);toast('Already undone');return;}
+    const [itSnap,hist]=await Promise.all([
+      F.getDoc(sd('inventoryItems',r.itemId)),
+      F.getDocs(F.query(sc('inventoryLog'),F.where('itemId','==',r.itemId)))
+    ]);
+    const item=itSnap.exists()?itSnap.data():null;
+    // a count saved after this receipt already set the real stock, so leave stock alone
+    const ms=x=>(x.ts&&x.ts.toMillis)?x.ts.toMillis():0;
+    const counted=hist.docs.some(d=>{const x=d.data();return x.type==='count'&&((x.date||'')>(r.date||'')||ms(x)>ms(r));});
+    const qty=Number(r.qty)||0,unit=invUnitWord({category:r.cat||(item&&item.category)},qty);
+    const note=!item?'The item was deleted, so only the monthly total changes.'
+      :counted?'This item was counted afterwards, so stock stays as counted. Only the monthly total changes.'
+      :'This also takes them back out of stock.';
+    if(!confirm('Undo receiving '+qty+' '+unit+' of '+(r.name||'this item')+'?\n\n'+note))return;
+    const by=(CU&&CU.name)||'';
+    const b=F.writeBatch(window.db);
+    b.update(sd('inventoryLog',logId),{undone:true,undoneBy:by,undoneDate:localDate()});
+    let upd=null;
+    if(item&&!counted){
+      const back=Number(item.back)||0,front=Number(item.front)||0;
+      const offBack=Math.min(back,qty),offFront=Math.min(front,qty-offBack); // never below zero
+      upd={back:back-offBack,front:front-offFront};
+      if(upd.back+upd.front<=0){upd.out=true;upd.outAt=localDate();upd.outBy=by;}
+      b.update(sd('inventoryItems',r.itemId),upd);
+    }
+    await b.commit();
+    const local=invItems.find(x=>x.id===r.itemId);
+    if(local&&upd)Object.assign(local,upd);
+    invMarkUndone(logId,by);
+    toast('Undone');
+  }catch(e){console.error('invUndoReceive',e);toast('Error undoing — try again');}
+  finally{invUndoBusy=false;}
+}
+function invMarkUndone(logId,by){
+  invRecvLog.forEach(x=>{if(x.logId===logId)x.undone=true;});
+  if(invTotData)invTotData.received.forEach(x=>{if(x.id===logId){x.undone=true;x.undoneBy=by||'';}});
+  invRenderSess();invRenderTotals();
 }
 
 // ---- unknown barcode: create item or link to an existing one ----
@@ -5073,33 +5134,80 @@ async function invOpenedBadge(){
     el.style.display=n?'inline-flex':'none';el.textContent=n;
   }catch(e){}
 }
+// ---- MONTHLY TOTALS (received + opened) ----
+let invTotKind='opened', invTotData=null, invTotSeq=0;
+// Received = every 'receive' log entry dated in the month (Scan -> Receive and delivery logs).
+// A receipt is struck out if its delivery was later deleted and the stock removed again.
+async function invReceivedQuery(month){
+  const F=window.F;
+  const [inMonth,removed]=await Promise.all([
+    F.getDocs(F.query(sc('inventoryLog'),F.where('date','>=',month+'-01'),F.where('date','<=',month+'-31'))),
+    F.getDocs(F.query(sc('inventoryLog'),F.where('note','==','delivery deleted')))
+  ]);
+  const gone=new Set(removed.docs.map(d=>{const r=d.data();return r.deliveryId+'|'+r.itemId;}));
+  return inMonth.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.type==='receive')
+    .map(r=>({...r,undone:!!(r.undone||(r.deliveryId&&gone.has(r.deliveryId+'|'+r.itemId)))}));
+}
+// older log entries have no `cat`, so fall back to the item's current category
+function invRowCat(r){if(r.cat)return r.cat;const it=invItems.find(x=>x.id===r.itemId);return it?it.category:'';}
+function invRowQty(r){return Number(r.qty)||1;}
+function invUnitTotals(rows){
+  let cartons=0,cases=0;
+  rows.forEach(r=>{if(invRowCat(r)==='cigs')cartons+=invRowQty(r);else cases+=invRowQty(r);});
+  return {total:cartons+cases,cartons,cases};
+}
 async function loadInvOpened(){
   const mEl=document.getElementById('invOpenedMonth');if(!mEl)return;
   if(!mEl.value)mEl.value=localDate().slice(0,7);
-  const list=document.getElementById('invOpenedList'),sum=document.getElementById('invOpenedSummary');
-  list.innerHTML='<div class="empty">Loading…</div>';sum.innerHTML='';
+  const list=document.getElementById('invOpenedList'),sum=document.getElementById('invOpenedSummary'),tiles=document.getElementById('invTotTiles');
+  const seq=++invTotSeq;
+  invTotData=null;
+  list.innerHTML='<div class="empty">Loading…</div>';sum.innerHTML='';tiles.innerHTML='';
   try{
-    const rows=(await invOpenedQuery(mEl.value)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(((b.ts&&b.ts.seconds)||0)-((a.ts&&a.ts.seconds)||0)));
-    const live=rows.filter(r=>!r.undone);
-    if(!rows.length){list.innerHTML='<div class="empty"><div class="ei">📦</div>Nothing opened this month</div>';return;}
-    const tally=key=>{const m={};live.forEach(r=>{const k=r[key]||'Unknown';m[k]=(m[k]||0)+(Number(r.qty)||1);});return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
-    const warns=live.filter(r=>r.warn).length;
-    sum.innerHTML=`<div style="background:var(--bg2);border-radius:var(--r);padding:12px;margin-bottom:12px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;color:var(--text2)">Total opened</span><span style="font-size:20px;font-weight:700">${live.length}</span></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${tally('name').map(([k,v])=>`<span class="badge bblu">${invEsc(k)}: ${v}</span>`).join('')}</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">${tally('by').map(([k,v])=>`<span class="badge" style="background:var(--bg);color:var(--text2);border:1px solid var(--border)">${invEsc(k)}: ${v}</span>`).join('')}</div>
-      ${warns?`<div style="font-size:12px;color:var(--amber);margin-top:8px">⚠ ${warns} opened while the count showed 0 — the stock count may be off</div>`:''}
-    </div>`;
-    const days=[...new Set(rows.map(r=>r.date))];
-    list.innerHTML=days.map(d=>{
-      const day=rows.filter(r=>r.date===d),n=day.filter(r=>!r.undone).length;
-      const lbl=new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-      return `<div class="inv-cat">${lbl} · ${n} opened</div>`+day.map(r=>{
-        const t=(r.ts&&r.ts.toDate)?r.ts.toDate().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'';
-        return `<div class="irow"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;${r.undone?'text-decoration:line-through;color:var(--text3)':''}">${invEsc(r.name)}</div><div style="font-size:12px;color:var(--text3)">${invEsc(r.by||'Unknown')}${t?' · '+t:''}${r.undone?' · undone by '+invEsc(r.undoneBy||'?'):''}</div></div>${r.warn&&!r.undone?'<span class="badge" style="background:var(--amber-light);color:var(--amber)">stock was 0</span>':''}</div>`;
-      }).join('');
+    const [received,opened]=await Promise.all([invReceivedQuery(mEl.value),invOpenedQuery(mEl.value)]);
+    if(seq!==invTotSeq)return; // a newer month was picked while this one was loading
+    invTotData={received,opened};
+    invRenderTotals();
+  }catch(e){console.error(e);if(seq===invTotSeq)list.innerHTML='<div class="empty">Error loading log</div>';}
+}
+function invTotShow(kind){invTotKind=kind;invRenderTotals();}
+function invRenderTotals(){
+  if(!invTotData)return;
+  const list=document.getElementById('invOpenedList'),sum=document.getElementById('invOpenedSummary'),tiles=document.getElementById('invTotTiles');
+  const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+  tiles.innerHTML=[['received','Received'],['opened','Opened']].map(([k,l])=>{
+    const t=invUnitTotals(invTotData[k].filter(r=>!r.undone)),on=invTotKind===k;
+    return `<button type="button" aria-pressed="${on}" onclick="invTotShow('${k}')" style="text-align:left;cursor:pointer;font-family:inherit;border-radius:var(--r);padding:12px;background:${on?'var(--blue-light)':'var(--bg2)'};border:1px solid ${on?'var(--blue)':'var(--border)'}">
+      <div style="font-size:13px;color:var(--text2)">Total ${l.toLowerCase()}</div>
+      <div style="font-size:24px;font-weight:700;color:var(--text)">${t.total}</div>
+      <div style="font-size:12px;color:var(--text2)">${plural(t.cartons,'carton')} · ${plural(t.cases,'case')}</div>
+    </button>`;
+  }).join('');
+  const kind=invTotKind;
+  const rows=invTotData[kind].slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(((b.ts&&b.ts.seconds)||0)-((a.ts&&a.ts.seconds)||0)));
+  const live=rows.filter(r=>!r.undone);
+  sum.innerHTML='';
+  if(!rows.length){list.innerHTML=`<div class="empty"><div class="ei">📦</div>Nothing ${kind} this month</div>`;return;}
+  const tally=key=>{const m={};live.forEach(r=>{const k=r[key]||'Unknown';m[k]=(m[k]||0)+invRowQty(r);});return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
+  const warns=live.filter(r=>r.warn).length;
+  if(live.length)sum.innerHTML=`<div style="background:var(--bg2);border-radius:var(--r);padding:12px;margin-bottom:12px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${tally('name').map(([k,v])=>`<span class="badge bblu">${invEsc(k)}: ${v}</span>`).join('')}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${tally('by').map(([k,v])=>`<span class="badge" style="background:var(--bg);color:var(--text2);border:1px solid var(--border)">${invEsc(k)}: ${v}</span>`).join('')}</div>
+    ${warns?`<div style="font-size:12px;color:var(--amber);margin-top:8px">⚠ ${warns} opened while the count showed 0 — the stock count may be off</div>`:''}
+  </div>`;
+  const days=[...new Set(rows.map(r=>r.date))];
+  list.innerHTML=days.map(d=>{
+    const day=rows.filter(r=>r.date===d),n=invUnitTotals(day.filter(r=>!r.undone)).total;
+    const lbl=new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    return `<div class="inv-cat">${lbl} · ${n} ${kind}</div>`+day.map(r=>{
+      const t=(r.ts&&r.ts.toDate)?r.ts.toDate().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'';
+      const from=r.vendor?' · '+invEsc(r.vendor)+(r.invoice?' #'+invEsc(r.invoice):''):'';
+      const gone=r.undone?((kind==='opened'||!r.deliveryId)?' · undone by '+invEsc(r.undoneBy||'?'):' · delivery deleted'):'';
+      const undo=(kind==='received'&&!r.undone&&!r.deliveryId)?`<button class="bsm" style="margin-left:8px" onclick="invUndoReceive('${r.id}')">Undo</button>`:'';
+      const q=invRowQty(r),qty=kind==='received'?`<span class="badge bblu">${q} ${invUnitWord({category:invRowCat(r)},q)}</span>`:'';
+      return `<div class="irow"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;${r.undone?'text-decoration:line-through;color:var(--text3)':''}">${invEsc(r.name)}</div><div style="font-size:12px;color:var(--text3)">${invEsc(r.by||'Unknown')}${t?' · '+t:''}${from}${gone}</div></div>${r.warn&&!r.undone?'<span class="badge" style="background:var(--amber-light);color:var(--amber)">stock was 0</span>':''}${r.undone?'':qty}${undo}</div>`;
     }).join('');
-  }catch(e){console.error(e);list.innerHTML='<div class="empty">Error loading log</div>';}
+  }).join('');
 }
 
 // ---- order list ----
