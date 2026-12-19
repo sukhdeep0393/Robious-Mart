@@ -220,7 +220,7 @@
   .dash-chip{background:rgba(255,255,255,.12);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:5px 11px;font-size:12px;font-weight:600;color:rgba(255,255,255,.9);}
   .dash-chip.good{background:rgba(59,109,17,.35);border-color:rgba(59,109,17,.5);}
   .dash-chip.bad{background:rgba(163,45,45,.35);border-color:rgba(163,45,45,.5);}
-  .dash-kpi-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;}
+  .dash-kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
   .dash-kpi{background:var(--bg);border:1px solid var(--border);border-radius:var(--rl);padding:12px 14px;position:relative;overflow:hidden;}
   .dash-kpi-accent{position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 var(--rl) var(--rl);}
   .dash-kpi-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;}
@@ -574,15 +574,6 @@
         <div><label>Premium</label><input type="number" id="d-prem" placeholder="0.0" /></div>
         <div><label>Diesel</label><input type="number" id="d-dies" placeholder="0.0" /></div>
       </div>
-    </div>
-    <div class="card"><div class="ct">Lottery</div>
-      <div class="g2" style="margin-bottom:10px">
-        <div><label>Lottery total ($)</label><input type="number" id="d-ltot" placeholder="0.00" oninput="updLot()" /></div>
-        <div><label>Lottery payout ($)</label><input type="number" id="d-lpay" placeholder="0.00" oninput="updLot()" /></div>
-        <div><label>Scratcher payout ($)</label><input type="number" id="d-lscr" placeholder="0.00" oninput="updLot()" /></div>
-        <div><label>Cancellation ($)</label><input type="number" id="d-lcan" placeholder="0.00" oninput="updLot()" /></div>
-      </div>
-      <div id="lotNet"></div>
     </div>
     <div class="card"><div class="ct">Incidents & notes</div>
       <div style="margin-bottom:10px"><label>Incidents / issues</label><textarea id="d-inc" rows="3" placeholder="Problems, equipment issues, complaints..."></textarea></div>
@@ -1091,7 +1082,7 @@
       </div>
       <div style="margin-bottom:16px">
         <label>Note (optional)</label>
-        <input id="sm-note" placeholder="e.g. Cover for Tilak, lottery audit" />
+        <input id="sm-note" placeholder="e.g. Cover for Tilak, inventory audit" />
       </div>
       <div style="display:flex;gap:8px">
         <button class="btn bprimary" style="flex:1;padding:11px" onclick="saveShift()">Save shift</button>
@@ -1591,7 +1582,7 @@
     <div class="card">
       <div class="ct">Log other revenue</div>
       <div style="background:var(--blue-light);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:var(--blue);line-height:1.5">
-        Use this tab for revenue not captured in daily shift reports — ATM fees, air pump, vending commissions, lottery commissions, etc.
+        Use this tab for revenue not captured in daily shift reports — ATM fees, air pump, vending commissions, etc.
       </div>
       <div class="g2" style="margin-bottom:10px">
         <div><label>Date</label><input type="date" id="or-date" /></div>
@@ -1604,7 +1595,6 @@
           <option value="ATM Fee">ATM Fee</option>
           <option value="Air Pump">Air Pump</option>
           <option value="Vending Commission">Vending Commission</option>
-          <option value="Lottery Commission">Lottery Commission</option>
           <option value="Car Wash">Car Wash</option>
           <option value="Propane">Propane</option>
           <option value="custom">+ Add new source...</option>
@@ -1804,12 +1794,10 @@
       <span id="dailyBreakdownTitle">Daily Sales Breakdown</span>
       <button class="modal-close" onclick="closeDailyBreakdown()">✕</button>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:0 0 8px;border-bottom:2px solid var(--border);margin-bottom:4px">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:0 0 8px;border-bottom:2px solid var(--border);margin-bottom:4px">
       <div>Date</div>
       <div style="text-align:right">Sales</div>
       <div style="text-align:right">Fuel (gal)</div>
-      <div style="text-align:right">Lottery</div>
-      <!-- lottery sub-header handled in rows -->
     </div>
     <div id="dailyBreakdownList" style="overflow-y:auto;max-height:calc(88vh - 160px)"></div>
     <div id="dailyBreakdownTotals" style="border-top:2px solid var(--border);margin-top:4px;padding-top:10px"></div>
@@ -2727,7 +2715,6 @@ async function loadDashboard(){
     const mtdTotalGal=mtdRegGal+mtdPremGal+mtdDiesGal;
     // Cache for fuel margin preview widget on Fuel tab
     window._dashMtdRegGal=mtdRegGal; window._dashMtdPremGal=mtdPremGal; window._dashMtdDiesGal=mtdDiesGal;
-    const mtdLotNet=sum(mtdR,'lotteryTotal')-sum(mtdR,'lotteryPayout')-sum(mtdR,'lotteryScr')-sum(mtdR,'lotteryCan');
 
     // Cash discrepancy summary
     const cashDiscReports=mtdR.filter(r=>r.cashStatus&&r.cashStatus!=='exact'&&r.cashDifference!=null);
@@ -2926,7 +2913,6 @@ async function loadDashboard(){
         <div class="dash-hero-chips">
           <div class="dash-chip">💵 Cash $${mtdCash.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})}</div>
           <div class="dash-chip" style="flex-direction:column;align-items:flex-start;gap:2px"><span>💳 Credit $${mtdCredit.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})}</span>${(mtdCreditNrs>0||mtdCreditVfn>0)?`<span style="font-size:10px;display:flex;gap:8px;padding-left:2px"><span style="color:#a8d4ff;font-weight:600">NRS $${mtdCreditNrs.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})}</span><span style="color:#ffd580;font-weight:600">Vfn $${mtdCreditVfn.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})}</span></span>`:''}</div>
-          ${mtdLotNet>=0?`<div class="dash-chip good">🎟 Lottery +$${mtdLotNet.toFixed(0)}</div>`:`<div class="dash-chip bad">🎟 Lottery -$${Math.abs(mtdLotNet).toFixed(0)}</div>`}
           ${salesVsYest!==null?`<div class="dash-chip ${salesVsYest>=0?'good':'bad'}">${salesVsYest>=0?'▲':'▼'} ${Math.abs(salesVsYest).toFixed(1)}% vs yesterday</div>`:''}
         </div>
       </div>
@@ -2949,12 +2935,6 @@ async function loadDashboard(){
           <div class="dash-kpi-label">Fuel sold</div>
           <div class="dash-kpi-val">${mtdTotalGal>=1000?(mtdTotalGal/1000).toFixed(1)+'k':mtdTotalGal.toFixed(0)}</div>
           <div class="dash-kpi-sub">gal · ${monthName}</div>
-        </div>
-        <div class="dash-kpi">
-          <div class="dash-kpi-accent" style="background:${mtdLotNet>=0?'var(--green)':'var(--red)'}"></div>
-          <div class="dash-kpi-label">Net lottery</div>
-          <div class="dash-kpi-val" style="color:${mtdLotNet>=0?'var(--green)':'var(--red)'};font-size:17px">${mtdLotNet>=0?'+':''}$${mtdLotNet.toFixed(0)}</div>
-          <div class="dash-kpi-sub">${monthName}</div>
         </div>
       </div>
 
@@ -3261,10 +3241,6 @@ function renderDailySalesCard(){
     ${inputRow('Credit','d-cred','calcSalesCombined')}
     <div style="border-top:1px solid var(--border);padding-top:12px;margin-bottom:12px">
       <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:8px">Deductions from total sales</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:8px">
-        <div style="font-size:13px;font-weight:500;color:var(--text2)">🎟 Lottery</div>
-        <input type="number" id="d-deduct-lottery" placeholder="0.00" oninput="calcSalesCombined()" />
-      </div>
       <div style="margin-bottom:6px">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:6px">
           <div style="font-size:13px;font-weight:500;color:var(--text2)">Other deduction</div>
@@ -3279,10 +3255,6 @@ function renderDailySalesCard(){
         <div style="display:flex;justify-content:space-between;font-size:13px">
           <span style="color:var(--text2)">Gross sales (${regNameList})</span>
           <span id="d-gross-display" style="font-weight:600">$0.00</span>
-        </div>
-        <div id="d-deduct-lottery-row" style="display:none;justify-content:space-between;font-size:13px">
-          <span style="color:var(--text2)">− Lottery</span>
-          <span id="d-deduct-lottery-display" style="color:var(--red)">$0.00</span>
         </div>
         <div id="d-deduct-other-row" style="display:none;justify-content:space-between;font-size:13px">
           <span style="color:var(--text2)" id="d-deduct-other-label">− Other</span>
@@ -3327,11 +3299,10 @@ function calcSalesCombined(){
     gross+=t;cash+=ca;cred+=cr;
     if(t||ca||cr)hasAny=true;
   }
-  const deductLottery=parseFloat(document.getElementById('d-deduct-lottery')?.value)||0;
   const deductOther=parseFloat(document.getElementById('d-deduct-other')?.value)||0;
   const deductOtherNote=(document.getElementById('d-deduct-other-note')?.value||'').trim();
-  if(deductLottery||deductOther)hasAny=true;
-  const net=Math.max(0,gross-deductLottery-deductOther);
+  if(deductOther)hasAny=true;
+  const net=Math.max(0,gross-deductOther);
   document.getElementById('d-tot').value=net||'';
   document.getElementById('d-cash').value=cash||'';
   document.getElementById('d-cred').value=cred||'';
@@ -3341,8 +3312,6 @@ function calcSalesCombined(){
   const td=document.getElementById('d-tot-combined');if(td)td.textContent='$'+net.toFixed(2);
   const cd=document.getElementById('d-cash-combined');if(cd)cd.textContent='$'+cash.toFixed(2);
   const rd=document.getElementById('d-cred-combined');if(rd)rd.textContent='$'+cred.toFixed(2);
-  const lotRow=document.getElementById('d-deduct-lottery-row');if(lotRow)lotRow.style.display=deductLottery?'flex':'none';
-  const lotDis=document.getElementById('d-deduct-lottery-display');if(lotDis)lotDis.textContent='−$'+deductLottery.toFixed(2);
   const othRow=document.getElementById('d-deduct-other-row');if(othRow)othRow.style.display=deductOther?'flex':'none';
   const othDis=document.getElementById('d-deduct-other-display');if(othDis)othDis.textContent='−$'+deductOther.toFixed(2);
   const othLab=document.getElementById('d-deduct-other-label');if(othLab)othLab.textContent='− '+(deductOtherNote||'Other');
@@ -3365,16 +3334,6 @@ function calcShortOver(){
   if(!hasDisc){el.innerHTML='<div class="short-over-box even-box">✓ Cash drawer is exact</div>';}
   else if(diff<0){el.innerHTML=`<div class="short-over-box short-box">⚑ SHORT by $${Math.abs(diff).toFixed(2)}</div>`;}
   else{el.innerHTML=`<div class="short-over-box over-box">+ OVER by $${diff.toFixed(2)}</div>`;}
-}
-function updLot(){
-  const tot=parseFloat(document.getElementById('d-ltot').value)||0;
-  const pay=parseFloat(document.getElementById('d-lpay').value)||0;
-  const scr=parseFloat(document.getElementById('d-lscr').value)||0;
-  const can=parseFloat(document.getElementById('d-lcan').value)||0;
-  const net=tot-pay-scr-can;
-  const el=document.getElementById('lotNet'),v=document.getElementById('d-ltot').value;
-  if(!v){el.innerHTML='';return;}
-  el.innerHTML=`<div class="metric" style="display:inline-block"><div class="mlab">Net lottery</div><div class="mval" style="color:${net>=0?'var(--green)':'var(--red)'}">${net>=0?'+':''}$${net.toFixed(2)}</div></div>`;
 }
 async function subDaily(){
   const btn=document.getElementById('dailyBtn');btn.innerHTML='<span class="spinner"></span>Saving...';btn.disabled=true;
@@ -3406,7 +3365,6 @@ async function subDaily(){
       cashVfn:perRegister[1]?.cash||0,
       creditNrs:perRegister[0]?.credit||0,
       creditVfn:perRegister[1]?.credit||0,
-      deductLottery:parseFloat(document.getElementById('d-deduct-lottery').value)||0,
       deductOther:parseFloat(document.getElementById('d-deduct-other').value)||0,
       deductOtherNote:document.getElementById('d-deduct-other-note').value,
       expectedCash:parseFloat(document.getElementById('d-expected').value)||0,
@@ -3417,10 +3375,6 @@ async function subDaily(){
       regularGal:parseFloat(document.getElementById('d-reg').value)||0,
       premiumGal:parseFloat(document.getElementById('d-prem').value)||0,
       dieselGal:parseFloat(document.getElementById('d-dies').value)||0,
-      lotteryTotal:parseFloat(document.getElementById('d-ltot').value)||0,
-      lotteryPayout:parseFloat(document.getElementById('d-lpay').value)||0,
-      lotteryScr:parseFloat(document.getElementById('d-lscr').value)||0,
-      lotteryCan:parseFloat(document.getElementById('d-lcan').value)||0,
       incidents:document.getElementById('d-inc').value,
       notes:document.getElementById('d-notes').value,
       shiftComment:document.getElementById('d-comment').value,
@@ -3439,10 +3393,10 @@ async function subDaily(){
     const regCount=(window.storeSettings?.registerNames?.length)||2;
     const dynIds=[];
     for(let i=0;i<regCount;i++){dynIds.push('d-tot-r'+i,'d-cash-r'+i,'d-cred-r'+i,'d-exp-r'+i,'d-actual-r'+i);}
-    [...dynIds,'d-deduct-lottery','d-deduct-other','d-deduct-other-note','d-cash-disc-note','d-tot','d-cash','d-cred','d-expected','d-actual','d-reg','d-prem','d-dies','d-ltot','d-lpay','d-lscr','d-lcan','d-inc','d-notes','d-start','d-end','d-comment'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+    [...dynIds,'d-deduct-other','d-deduct-other-note','d-cash-disc-note','d-tot','d-cash','d-cred','d-expected','d-actual','d-reg','d-prem','d-dies','d-inc','d-notes','d-start','d-end','d-comment'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
     document.getElementById('salesCombinedDisplay').style.display='none';
     document.getElementById('cashDiscrepancyNote').style.display='none';
-    document.getElementById('d-hours').value='';document.getElementById('lotNet').innerHTML='';document.getElementById('shortOverResult').innerHTML='';
+    document.getElementById('d-hours').value='';document.getElementById('shortOverResult').innerHTML='';
     document.getElementById('d-date').value=localDate();
     document.getElementById('f-date').value=localDate();
     document.getElementById('f-emp').value=CU?.name||'';
@@ -6011,16 +5965,12 @@ function openDailyBreakdown(){
   const byDate = {};
   reports.forEach(r => {
     const d = r.date || '';
-    if(!byDate[d]) byDate[d] = {sales:0,cash:0,credit:0,creditNrs:0,creditVfn:0,lotSales:0,lotPayout:0,lotScr:0,lotCan:0,gal:0,shifts:[]};
+    if(!byDate[d]) byDate[d] = {sales:0,cash:0,credit:0,creditNrs:0,creditVfn:0,gal:0,shifts:[]};
     byDate[d].sales     += r.totalSales    || 0;
     byDate[d].cash      += r.cashSales     || 0;
     byDate[d].credit    += r.creditSales   || 0;
     byDate[d].creditNrs += r.creditNrs     || 0;
     byDate[d].creditVfn += r.creditVfn     || 0;
-    byDate[d].lotSales  += r.lotteryTotal  || 0;
-    byDate[d].lotPayout += r.lotteryPayout || 0;
-    byDate[d].lotScr    += r.lotteryScr    || 0;
-    byDate[d].lotCan    += r.lotteryCan    || 0;
     byDate[d].gal       += (r.regularGal||0)+(r.premiumGal||0)+(r.dieselGal||0);
     byDate[d].shifts.push(r);
   });
@@ -6035,16 +5985,8 @@ function openDailyBreakdown(){
   } else {
     listEl.innerHTML = dates.map(d => {
       const row=byDate[d], isT=d===today;
-      const lotOut = row.lotPayout + row.lotScr + row.lotCan;
-      const lotNet = row.lotSales - lotOut;
-      const lc = lotNet>=0?'var(--green)':'var(--red)';
       const bg = isT?';background:var(--blue-light);border-radius:8px;padding:10px 8px;margin:0 -8px':'';
-      const lotCell = row.lotSales>0
-        ? '<div style="font-size:13px;font-weight:700">$'+row.lotSales.toFixed(0)+'</div>'
-          +'<div style="font-size:10px;color:var(--text3)">Pay $'+row.lotPayout.toFixed(0)+' &middot; Scr $'+row.lotScr.toFixed(0)+' &middot; Can $'+row.lotCan.toFixed(0)+'</div>'
-          +'<div style="font-size:11px;font-weight:700;color:'+lc+'">'+(lotNet>=0?'Net +':'Net \u2212')+'$'+Math.abs(lotNet).toFixed(0)+'</div>'
-        : '<div style="font-size:13px;color:var(--text3)">&mdash;</div>';
-      return '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;align-items:start;padding:10px 0;border-bottom:1px solid var(--border)'+bg+'">'
+      return '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;padding:10px 0;border-bottom:1px solid var(--border)'+bg+'">'
         +'<div style="padding-top:2px"><div style="font-size:13px;font-weight:'+(isT?700:600)+';color:'+(isT?'var(--blue)':'var(--text)')+'">'+fmtD(d)+'</div>'
         +'<div style="font-size:10px;color:var(--text3)">'+row.shifts.length+' shift'+(row.shifts.length!==1?'s':'')+'</div></div>'
         +'<div style="text-align:right"><div style="font-size:13px;font-weight:700">$'+row.sales.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</div>'
@@ -6053,26 +5995,16 @@ function openDailyBreakdown(){
         +((row.creditNrs>0||row.creditVfn>0)?'<div style="font-size:9px;display:flex;gap:5px;margin-top:1px"><span style="color:var(--blue);font-weight:700">NRS $'+Math.round(row.creditNrs).toLocaleString()+'</span><span style="color:var(--amber);font-weight:700">Vfn $'+Math.round(row.creditVfn).toLocaleString()+'</span></div>':'')
         +'</div>'
         +'<div style="text-align:right;padding-top:2px;font-size:13px;font-weight:600;color:var(--text2)">'+(row.gal>0?row.gal.toFixed(0)+' gal':'&mdash;')+'</div>'
-        +'<div style="text-align:right">'+lotCell+'</div>'
         +'</div>';
     }).join('');
     const tS  = dates.reduce((s,d)=>s+byDate[d].sales,0);
     const tG  = dates.reduce((s,d)=>s+byDate[d].gal,0);
-    const tLS = dates.reduce((s,d)=>s+byDate[d].lotSales,0);
-    const tLP = dates.reduce((s,d)=>s+byDate[d].lotPayout,0);
-    const tLScr = dates.reduce((s,d)=>s+byDate[d].lotScr,0);
-    const tLCan = dates.reduce((s,d)=>s+byDate[d].lotCan,0);
-    const tLN = tLS - tLP - tLScr - tLCan;
     const avg = dates.length?tS/dates.length:0;
-    totEl.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;font-size:12px;font-weight:700;align-items:start">'
+    totEl.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;font-size:12px;font-weight:700;align-items:start">'
       +'<div style="color:var(--text3);font-size:11px">'+dates.length+' days<br>avg $'+Math.round(avg).toLocaleString()+'/day</div>'
       +'<div style="text-align:right;color:var(--blue)">$'+tS.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</div>'
       +'<div style="text-align:right;color:var(--text2)">'+tG.toFixed(0)+' gal</div>'
-      +'<div style="text-align:right">'
-        +(tLS>0
-          ?'<div>$'+tLS.toFixed(0)+'</div><div style="font-size:11px;color:var(--text3)">Pay $'+tLP.toFixed(0)+' &middot; Scr $'+tLScr.toFixed(0)+' &middot; Can $'+tLCan.toFixed(0)+'</div><div style="font-size:11px;font-weight:700;color:'+(tLN>=0?'var(--green)':'var(--red)')+'\">'+(tLN>=0?'Net +':'Net \u2212')+'$'+Math.abs(tLN).toFixed(0)+'</div>'
-          :'<div style="color:var(--text3)">&mdash;</div>')
-      +'</div></div>';
+      +'</div>';
   }
   document.getElementById('dailyBreakdownModal').style.display='flex';
 }
@@ -6112,10 +6044,6 @@ function openEditModal(id,col,d){
       <div class="edit-field"><label>Total sales ($)</label><input type="number" id="ef-totalSales" value="${d.totalSales||0}" /></div>
       <div class="edit-field"><label>Cash sales ($)</label><input type="number" id="ef-cashSales" value="${d.cashSales||0}" /></div>
       <div class="edit-field"><label>Credit sales ($)</label><input type="number" id="ef-creditSales" value="${d.creditSales||0}" /></div>
-      <div class="edit-field"><label>Lottery total ($)</label><input type="number" id="ef-lotteryTotal" value="${d.lotteryTotal||0}" /></div>
-      <div class="edit-field"><label>Lottery payout ($)</label><input type="number" id="ef-lotteryPayout" value="${d.lotteryPayout||0}" /></div>
-      <div class="edit-field"><label>Scratcher payout ($)</label><input type="number" id="ef-lotteryScr" value="${d.lotteryScr||0}" /></div>
-      <div class="edit-field"><label>Cancellation ($)</label><input type="number" id="ef-lotteryCan" value="${d.lotteryCan||0}" /></div>
       <div class="edit-field"><label>Regular gal</label><input type="number" id="ef-regularGal" value="${d.regularGal||0}" /></div>
       <div class="edit-field"><label>Premium gal</label><input type="number" id="ef-premiumGal" value="${d.premiumGal||0}" /></div>
       <div class="edit-field"><label>Diesel gal</label><input type="number" id="ef-dieselGal" value="${d.dieselGal||0}" /></div>
@@ -6190,10 +6118,6 @@ async function saveLogEdit(){
     if(f('totalSales')!==null)updates.totalSales=parseFloat(f('totalSales'))||0;
     if(f('cashSales')!==null)updates.cashSales=parseFloat(f('cashSales'))||0;
     if(f('creditSales')!==null)updates.creditSales=parseFloat(f('creditSales'))||0;
-    if(f('lotteryTotal')!==null)updates.lotteryTotal=parseFloat(f('lotteryTotal'))||0;
-    if(f('lotteryPayout')!==null)updates.lotteryPayout=parseFloat(f('lotteryPayout'))||0;
-    if(f('lotteryScr')!==null)updates.lotteryScr=parseFloat(f('lotteryScr'))||0;
-    if(f('lotteryCan')!==null)updates.lotteryCan=parseFloat(f('lotteryCan'))||0;
     if(f('regularGal')!==null)updates.regularGal=parseFloat(f('regularGal'))||0;
     if(f('premiumGal')!==null)updates.premiumGal=parseFloat(f('premiumGal'))||0;
     if(f('dieselGal')!==null)updates.dieselGal=parseFloat(f('dieselGal'))||0;
@@ -9609,7 +9533,6 @@ async function loadMonthlyComparison(){
       const overheadTotal    = exp.reduce((s,x)=>s+(x.amount||0),0);
       const otherRevTotal    = or.reduce((s,x)=>s+(parseFloat(x.amount)||0),0);
       const storeDeliveries  = dl.reduce((s,x)=>s+(parseFloat(x.amount)||0),0);
-      const lotNet           = dr.reduce((s,r)=>s+(r.lotteryTotal||0)-(r.lotteryPayout||0)-(r.lotteryScr||0)-(r.lotteryCan||0),0);
 
       const netProfit = insideSales + otherRevTotal + fuelProfit
                       - storeDeliveries - overheadTotal;
@@ -9618,7 +9541,7 @@ async function loadMonthlyComparison(){
         ym, dr:dr.length,
         insideSales, fuelGal, fuelProfit, fuelDeliveryCost,
         overheadTotal, otherRevTotal, storeDeliveries,
-        lotNet, netProfit
+        netProfit
       };
     });
 
@@ -9663,7 +9586,6 @@ function renderMonthlyCompTable(rows){
     { key:'fuelGal',          label:'Fuel Sold (gal)',        icon:'⛽', fmtFn: r=>'<span style="color:var(--text2)">'+fmtGal(r.fuelGal)+'</span>',  best:bestFuelGal, hi:true },
     { key:'fuelProfit',       label:'Fuel Profit',           icon:'💹', fmt:fmt,  best:best('fuelProfit'), hi:true },
     { key:'fuelDeliveryCost', label:'Fuel Delivery Cost',    icon:'🚛', fmt:fmt,  best:lowestFD,    hi:false, invert:true },
-    { key:'lotNet',           label:'Lottery Net',           icon:'🎰', fmtFn: r=>fmtN(r.lotNet), best:best('lotNet'), hi:true },
     { key:'otherRevTotal',    label:'Other Revenue',         icon:'💰', fmt:fmt,  best:best('otherRevTotal'), hi:true },
     { key:'storeDeliveries',  label:'Store Delivery Cost',   icon:'📦', fmt:fmt,  best:lowestFD,    hi:false, invert:true },
     { key:'overheadTotal',    label:'Overhead Expenses',     icon:'🏢', fmt:fmt,  best:lowestOH,    hi:false, invert:true },
