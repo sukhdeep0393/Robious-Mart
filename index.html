@@ -151,37 +151,6 @@
   .toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#1a1a18;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;font-weight:500;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;}
   .toast.show{opacity:1;}
   .sh2{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-  .inv-nav{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;}
-  .inv-sub{flex:1;white-space:nowrap;padding:9px 12px;border-radius:var(--r);border:1px solid var(--border);background:var(--bg);color:var(--text2);font-size:13px;font-weight:600;}
-  .inv-sub.active{background:var(--blue);color:#fff;border-color:var(--blue);}
-  .inv-seg{display:flex;background:var(--bg2);border-radius:var(--r);padding:3px;gap:3px;}
-  .inv-seg button{flex:1;padding:9px 6px;border:none;border-radius:calc(var(--r) - 2px);background:transparent;color:var(--text2);font-size:14px;font-weight:600;}
-  .inv-seg button.on{background:var(--bg);color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.15);}
-  .inv-hint{font-size:12px;color:var(--text2);margin-top:10px;line-height:1.5;}
-  .inv-sug{display:flex;justify-content:space-between;width:100%;padding:10px 12px;margin-top:6px;border:1px solid var(--border);border-radius:var(--r);background:var(--bg2);color:var(--text);font-size:14px;text-align:left;}
-  .inv-sug span{color:var(--text3);font-size:12px;}
-  .inv-code{font-family:monospace;font-size:13px;background:var(--bg2);padding:6px 10px;border-radius:8px;margin-bottom:10px;display:inline-block;}
-  .inv-qty{width:72px;text-align:center;padding:8px;flex-shrink:0;}
-  .inv-sheet{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto;}
-  .inv-sheet .card{width:100%;max-width:420px;max-height:92vh;overflow:auto;margin:0;}
-  .inv-chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px;}
-  .inv-chip{white-space:nowrap;padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);font-size:12px;font-weight:600;}
-  .inv-chip span{opacity:.6;margin-left:2px;}
-  .inv-chip.on{background:var(--blue);color:#fff;border-color:var(--blue);}
-  .inv-cat-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 4px;padding-bottom:4px;border-bottom:1px solid var(--border);}
-  .inv-cat-hdr .inv-cat{margin:0;}
-  .inv-cat-toggle{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 0;border:none;background:none;text-align:left;cursor:pointer;}
-  .inv-cat-toggle .inv-cat{font-size:13px;color:var(--text);}
-  #invStockSeg button{white-space:nowrap;font-size:13px;padding:9px 2px;}
-  .inv-caret{width:14px;color:var(--text2);font-size:14px;}
-  .inv-stock{width:58px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:5px 0;border-radius:var(--r);line-height:1.15;}
-  .inv-stock strong{font-size:20px;}
-  .inv-stock span{font-size:10px;font-weight:600;}
-  .inv-stock.in{background:var(--green-light);color:var(--green);}
-  .inv-stock.low{background:var(--amber-light);color:var(--amber);}
-  .inv-stock.out{background:var(--red-light);color:var(--red);}
-  .inv-stock.none{background:var(--bg2);color:var(--text3);}
-  .inv-cat{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 4px;}
   .short-over-box{border-radius:8px;padding:10px 12px;font-size:13px;font-weight:500;margin-top:8px;}
   .short-box{background:var(--red-light);color:var(--red);}
   .over-box{background:var(--green-light);color:var(--green);}
@@ -302,40 +271,6 @@
   .cat-summary-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
   .mg-empty-cat{padding:20px 16px;text-align:center;color:var(--text3);font-size:13px;}
   .search-result-tag{font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--blue-light);color:var(--blue);text-transform:uppercase;letter-spacing:.05em;}
-
-  /* UPC BARCODE SCANNER */
-  #upcScannerModal{position:fixed;inset:0;background:#000;z-index:600;display:none;flex-direction:column;}
-  #upcScannerModal.open{display:flex;}
-  #upcVideo{width:100%;flex:1;object-fit:cover;display:block;}
-  .upc-overlay{position:absolute;inset:0;pointer-events:none;}
-  .upc-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 80% 35% at 50% 50%, transparent 50%, rgba(0,0,0,0.75) 100%);}
-  .upc-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88%;max-width:360px;height:100px;border:2px solid rgba(255,255,255,0.6);border-radius:10px;}
-  .upc-laser{position:absolute;top:50%;left:6px;right:6px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,80,80,.9),rgba(255,160,160,1),rgba(255,80,80,.9),transparent);border-radius:1px;box-shadow:0 0 8px 2px rgba(255,100,100,.6);animation:upcLaser 1.5s ease-in-out infinite;}
-  @keyframes upcLaser{0%,100%{opacity:1}50%{opacity:.4}}
-  .upc-bar{background:rgba(0,0,0,.85);backdrop-filter:blur(12px);padding:16px 20px 36px;flex-shrink:0;text-align:center;}
-  .upc-status{color:rgba(255,255,255,.8);font-size:13px;margin-bottom:14px;min-height:20px;line-height:1.4;}
-  .upc-result{background:rgba(255,255,255,.1);border-radius:10px;padding:14px;margin-bottom:14px;display:none;}
-  .upc-result-name{color:#fff;font-size:16px;font-weight:700;margin-bottom:4px;}
-  .upc-result-upc{color:rgba(255,255,255,.5);font-size:11px;}
-  .upc-actions{display:flex;gap:10px;justify-content:center;}
-  .upc-btn{height:44px;border-radius:22px;padding:0 20px;border:none;font-size:14px;font-weight:600;cursor:pointer;}
-
-  #upcScannerModal{position:fixed;inset:0;background:#000;z-index:600;display:none;flex-direction:column;}
-  #upcScannerModal.open{display:flex;}
-  #upcVideo{width:100%;flex:1;object-fit:cover;display:block;}
-  .upc-overlay{position:absolute;inset:0;pointer-events:none;}
-  .upc-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 80% 35% at 50% 50%, transparent 50%, rgba(0,0,0,0.75) 100%);}
-  .upc-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88%;max-width:360px;height:100px;border:2px solid rgba(255,255,255,0.6);border-radius:10px;}
-  .upc-laser{position:absolute;top:50%;left:6px;right:6px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,80,80,.9),rgba(255,160,160,1),rgba(255,80,80,.9),transparent);border-radius:1px;box-shadow:0 0 8px 2px rgba(255,100,100,.6);animation:upcLaser 1.5s ease-in-out infinite;}
-  @keyframes upcLaser{0%,100%{opacity:1}50%{opacity:.4}}
-  .upc-bar{background:rgba(0,0,0,.85);backdrop-filter:blur(12px);padding:16px 20px 36px;flex-shrink:0;text-align:center;}
-  .upc-status{color:rgba(255,255,255,.8);font-size:13px;margin-bottom:14px;min-height:20px;line-height:1.4;}
-  .upc-result{background:rgba(255,255,255,.1);border-radius:10px;padding:14px;margin-bottom:14px;display:none;}
-  .upc-result-name{color:#fff;font-size:16px;font-weight:700;margin-bottom:4px;}
-  .upc-result-upc{color:rgba(255,255,255,.5);font-size:11px;}
-  .upc-actions{display:flex;gap:10px;justify-content:center;}
-  .upc-btn{height:44px;border-radius:22px;padding:0 20px;border:none;font-size:14px;font-weight:600;cursor:pointer;}
-
 
   /* SIGNUP SCREEN */
   #signupScreen{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:30px 24px;}
@@ -787,133 +722,16 @@
   </div>
 
 
-  <!-- INVENTORY -->
+  <!-- OUT OF STOCK FLAGS -->
   <div class="page" id="page-inventory">
-    <div class="inv-nav">
-      <button class="inv-sub active" data-v="scan" onclick="invView('scan')">Scan</button>
-      <button class="inv-sub" data-v="items" onclick="invView('items')">Items</button>
-      <button class="inv-sub" data-v="order" onclick="invView('order')">Order list</button>
-      <button class="inv-sub" data-v="opened" id="invOpenedTab" style="display:none" onclick="invView('opened')">Totals <span class="badge" id="invOpenedCnt" style="display:none;background:var(--blue-light);color:var(--blue)"></span></button>
-      <button class="inv-sub" data-v="flags" onclick="invView('flags')">Flags <span class="badge bred" id="invCnt" style="display:none"></span></button>
+    <div class="card">
+      <div class="ct">Flag an item that's out</div>
+      <input id="invItem" autocomplete="off" placeholder="Item name (e.g. Bud Light 6-pack)" onkeydown="if(event.key==='Enter')flagInv()" style="margin-bottom:10px;font-size:16px" />
+      <button class="btn bprimary" onclick="flagInv()">⚑ Flag as out</button>
     </div>
-
-    <!-- SCAN -->
-    <div class="inv-view" id="invV-scan">
-      <div class="card">
-        <div class="inv-seg" id="invModeSeg">
-          <button data-m="count" class="on" onclick="invSetMode('count')">Count</button>
-          <button data-m="receive" onclick="invSetMode('receive')">Receive</button>
-          <button data-m="out" onclick="invSetMode('out')">Out</button>
-          <button data-m="open" onclick="invSetMode('open')">📦 Open</button>
-        </div>
-        <div class="inv-hint" id="invModeHint"></div>
-        <button class="btn bsecondary" id="invCamBtn" style="display:none;margin-top:10px;padding:11px;font-size:14px" onclick="invCamOpen()">📷 Use phone camera</button>
-        <input id="invScan" autocomplete="off" placeholder="Scan barcode or type item name…" onkeydown="invScanKey(event)" oninput="invScanInput()" style="margin-top:10px;font-size:16px" />
-        <div id="invSuggest"></div>
-      </div>
-
-      <div class="card" id="invSessCard">
-        <div class="ct" id="invSessTitle">Scanned</div>
-        <div id="invSessList"></div>
-        <div id="invSessFoot"></div>
-      </div>
-    </div>
-
-    <!-- ITEMS -->
-    <div class="inv-view" id="invV-items" style="display:none">
-      <div class="card">
-        <div class="sh2">
-          <div class="ct" style="margin:0">Items</div>
-          <div style="display:flex;gap:6px">
-            <button class="bsm" id="invCatBtn" style="display:none" onclick="invCatMgrToggle()">⚙ Categories</button>
-          </div>
-        </div>
-        <div id="invCatMgr" style="display:none;background:var(--bg2);border-radius:var(--r);padding:12px;margin-bottom:12px">
-          <div class="ct" style="margin-bottom:6px">Categories</div>
-          <div id="invCatMgrList"></div>
-          <div style="display:flex;gap:8px;margin-top:10px">
-            <input id="invCatNew" placeholder="New category (e.g. Snacks, Ice cream)" onkeydown="if(event.key==='Enter')invCatAdd()" style="flex:1" />
-            <button class="btn bprimary" style="width:auto;padding:8px 14px;font-size:13px" onclick="invCatAdd()">+ Add</button>
-          </div>
-        </div>
-        <div id="invEditHome" style="display:none">
-        <div id="invEditWrap" style="display:none;background:var(--bg2);border:1px solid var(--blue);border-radius:var(--r);padding:12px;margin:4px 0 12px">
-          <input type="hidden" id="invEditId" />
-          <div class="ct" id="invEditTitle" style="margin-bottom:10px">New item</div>
-          <div style="margin-bottom:4px"><label>1. Barcode — scan the carton / case</label>
-            <div style="display:flex;gap:6px">
-              <input id="invEditCode" inputmode="numeric" autocomplete="off" placeholder="Scan or type the barcode" onkeydown="invEditCodeKey(event)" oninput="invEditCheckCode()" style="flex:1;font-family:monospace;font-size:16px" />
-              <button class="bsm" id="invEditCamBtn" style="padding:0 14px;font-size:16px" onclick="invCamOpen('edit')">📷</button>
-            </div>
-          </div>
-          <div id="invEditCodeMsg" style="font-size:12px;min-height:16px;margin-bottom:8px"></div>
-          <div style="margin-bottom:8px"><label>2. Item name</label><input id="invEditName" placeholder="e.g. Marlboro Gold 100 carton" /></div>
-          <div class="g2" style="margin-bottom:8px">
-            <div><label>Category</label>
-              <select id="invEditCat" onchange="invEditUnitLabels()"></select>
-            </div>
-            <div><label id="invEditParLbl">Par (cases)</label><input type="number" id="invEditPar" min="0" /></div>
-          </div>
-          <div style="margin-bottom:8px"><label id="invEditLowLbl">Low alert at (blank = half of par)</label><input type="number" id="invEditLow" min="0" /></div>
-          <div style="margin-bottom:10px"><label>Other barcodes for the same item (optional, one per line)</label>
-            <textarea id="invEditCodes" rows="2" style="width:100%;font-family:monospace;font-size:13px"></textarea>
-          </div>
-          <div style="display:flex;gap:8px">
-            <button class="btn bprimary" style="flex:1;padding:10px;font-size:13px" onclick="invEditSave()">Save item</button>
-            <button class="btn bsecondary" style="padding:10px;font-size:13px;width:auto" onclick="invEditCancel()">Cancel</button>
-          </div>
-        </div>
-        </div>
-        <div class="inv-chips" id="invCatChips"></div>
-        <div style="display:flex;gap:6px;margin-bottom:10px">
-          <input id="invItemSearch" autocomplete="off" placeholder="Search name or scan barcode…" oninput="invRenderItems()" onkeydown="invItemSearchKey(event)" style="flex:1;font-size:16px" />
-          <button class="bsm" id="invSearchCamBtn" style="display:none;padding:0 14px;font-size:16px" onclick="invCamOpen('search')">📷</button>
-        </div>
-        <div class="inv-seg" id="invStockSeg" style="margin-bottom:6px"></div>
-        <div id="invItemList"></div>
-      </div>
-    </div>
-
-    <!-- ORDER LIST -->
-    <div class="inv-view" id="invV-order" style="display:none">
-      <div class="card">
-        <div class="sh2">
-          <div class="ct" style="margin:0">Order list</div>
-          <button class="bsm" onclick="invCopyOrder()">Copy</button>
-        </div>
-        <div style="font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.5">Items flagged out or running low. Order quantity = par minus what is in stock.</div>
-        <div id="invOrderList"></div>
-      </div>
-    </div>
-
-    <!-- MONTHLY RECEIVED / OPENED CASES & CARTONS (operator) -->
-    <div class="inv-view" id="invV-opened" style="display:none">
-      <div class="card">
-        <div class="sh2">
-          <div class="ct" style="margin:0">📦 Cases &amp; cartons</div>
-          <input type="month" id="invOpenedMonth" onchange="loadInvOpened()" style="width:auto;padding:6px 8px;font-size:13px" />
-        </div>
-        <div id="invTotTiles" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"></div>
-        <div id="invOpenedSummary"></div>
-        <div id="invOpenedList"></div>
-      </div>
-    </div>
-
-    <!-- FLAGS (existing quick low-inventory flags) -->
-    <div class="inv-view" id="invV-flags" style="display:none">
-      <div class="card" id="flagFormCard"><div class="ct">Report low inventory</div>
-        <div style="margin-bottom:8px"><input id="invItem" placeholder="Item name (e.g. Bud Light 6-pack)" onkeydown="if(event.key==='Enter')flagInv()" /></div>
-        <div style="margin-bottom:10px"><label>Additional notes (optional)</label><input id="invNote" placeholder="e.g. Almost out, need to order 2 cases" /></div>
-        <button class="btn bprimary" style="padding:11px" onclick="flagInv()">Flag low inventory</button>
-      </div>
-      <div class="card">
-        <div class="sh2"><div class="ct" style="margin:0">Active flags</div></div>
-        <div id="invList"><div class="empty"><div class="ei">✓</div>No active flags</div></div>
-      </div>
-      <div class="card" id="resolvedCard" style="display:none">
-        <div class="ct">Resolved today</div>
-        <div id="resolvedList"></div>
-      </div>
+    <div class="card">
+      <div class="sh2"><div class="ct" style="margin:0">Out right now</div><span class="badge bred" id="invCnt" style="display:none"></span></div>
+      <div id="invList"><div class="empty"><div class="ei">✓</div>Nothing flagged</div></div>
     </div>
   </div>
 
@@ -1147,17 +965,6 @@
       <div style="margin-bottom:10px">
         <label>Items delivered (free text)</label>
         <textarea id="del-items" rows="3" placeholder="e.g. Bud Light 24pk ×4, Miller Lite 12pk ×6, Coors Light ×3..."></textarea>
-      </div>
-
-      <div style="margin-bottom:12px;background:var(--bg2);border-radius:var(--r);padding:12px">
-        <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">📦 Add to inventory (optional)</div>
-        <div style="font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.5">Scan what arrived. When you save the delivery, these are added to stock.</div>
-        <div style="display:flex;gap:6px">
-          <input id="dlStockScan" autocomplete="off" placeholder="Scan barcode or type item name…" onkeydown="dlStockKey(event)" oninput="dlStockInput()" style="flex:1;font-size:16px" />
-          <button class="bsm" id="dlCamBtn" style="display:none;padding:0 14px;font-size:16px" onclick="invCamOpen('dl')">📷</button>
-        </div>
-        <div id="dlStockSuggest"></div>
-        <div id="dlStockList"></div>
       </div>
 
       <div style="margin-bottom:12px">
@@ -1645,57 +1452,6 @@
     <div id="mc-loading" style="display:none;text-align:center;padding:40px;color:var(--text3);font-size:13px;">Loading monthly data…</div>
     <div id="mc-content"></div>
   </div><!-- /page-monthlycomp -->
-
-<!-- NEW BARCODE SHEET (shared by Inventory Scan + Deliveries) -->
-<div class="inv-sheet" id="invNewSheet">
-      <div class="card" id="invNewCard">
-        <div class="ct">New barcode</div>
-        <div class="inv-code" id="invNewCode"></div>
-        <div class="inv-hint" style="margin:0 0 10px">This barcode isn't saved on any item yet. If the item is already on your list, pick it under “Link to”.</div>
-        <div style="margin-bottom:10px"><label>Link to</label>
-          <select id="invNewLink" onchange="invNewLinkChg()"></select>
-        </div>
-        <div id="invNewFields">
-          <div style="margin-bottom:10px"><label>Item name</label><input id="invNewName" placeholder="e.g. Bud Light 24pk cans (case)" /></div>
-          <div class="g2" style="margin-bottom:10px">
-            <div><label>Category</label>
-              <select id="invNewCat"><option value="tobacco">Tobacco</option><option value="cigs">Cigs</option><option value="beer">Beer</option><option value="beverage">Beverages</option><option value="deli">Deli</option></select>
-            </div>
-            <div><label>Par (cases / cartons)</label><input type="number" id="invNewPar" min="0" placeholder="e.g. 6" /></div>
-          </div>
-        </div>
-        <div style="display:flex;gap:8px">
-          <button class="btn bprimary" style="flex:1;padding:11px" onclick="invNewSave()">Save &amp; add</button>
-          <button class="btn bsecondary" style="padding:11px;width:auto" onclick="invNewCancel()">Cancel</button>
-        </div>
-      </div>
-</div>
-
-<!-- UPC BARCODE SCANNER MODAL -->
-<div id="upcScannerModal">
-  <div style="position:relative;flex:1;overflow:hidden;background:#000;">
-    <video id="upcVideo" autoplay playsinline muted></video>
-    <div class="upc-overlay">
-      <div class="upc-vignette"></div>
-      <div class="upc-frame">
-        <div class="upc-laser"></div>
-      </div>
-    </div>
-    <div style="position:absolute;top:16px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);color:rgba(255,255,255,.85);font-size:12px;padding:5px 14px;border-radius:20px;">
-      Point at a barcode — it keeps scanning until you tap Done
-    </div>
-  </div>
-  <div class="upc-bar">
-    <div class="upc-status" id="upcStatus">Scanning for barcode…</div>
-    <div class="upc-result" id="upcResult">
-      <div class="upc-result-name" id="upcResultName"></div>
-      <div class="upc-result-upc" id="upcResultCode"></div>
-    </div>
-    <div class="upc-actions">
-      <button class="upc-btn" style="background:var(--blue);color:#fff;padding:0 36px;" onclick="closeUpcScanner()">Done</button>
-    </div>
-  </div>
-</div>
 
 
   <!-- STORE SETTINGS (operator only) -->
@@ -2287,9 +2043,9 @@ function fmtHours(decimalHrs){
 }
 
 const TABS={
-  operator:[{id:'dashboard',l:'🏠 Dashboard'},{id:'daily',l:'📋 Daily'},{id:'fuel',l:'⛽ Fuel'},{id:'compliance',l:'📅 Compliance'},{id:'inventory',l:'⚑ Inventory'},{id:'employees',l:'👥 Employees'},{id:'schedule',l:'📅 Schedule'},{id:'deliveries',l:'🚚 Deliveries'},{id:'overhead',l:'🏢 Overhead & Expenses'},{id:'otherrev',l:'💰 Other Rev'},{id:'margins',l:'📖 Price Book'},{id:'monthlycomp',l:'📈 Monthly Compare'},{id:'todo',l:'✅ To-Do'},{id:'logs',l:'📋 Logs'},{id:'storesettings',l:'⚙️ Store Settings'}],
-  lead:    [{id:'daily',l:'📋 Daily'},{id:'fuel',l:'⛽ Fuel'},{id:'inventory',l:'⚑ Inventory'},{id:'deliveries',l:'🚚 Deliveries'},{id:'myhours',l:'⏱ My Hours'},{id:'myschedule',l:'📅 My Schedule'}],
-  employee:[{id:'daily',l:'📋 Daily'},{id:'fuel',l:'⛽ Fuel'},{id:'inventory',l:'⚑ Inventory'},{id:'deliveries',l:'🚚 Deliveries'},{id:'myhours',l:'⏱ My Hours'},{id:'myschedule',l:'📅 My Schedule'}]
+  operator:[{id:'dashboard',l:'🏠 Dashboard'},{id:'daily',l:'📋 Daily'},{id:'fuel',l:'⛽ Fuel'},{id:'compliance',l:'📅 Compliance'},{id:'inventory',l:'⚑ Out of Stock'},{id:'employees',l:'👥 Employees'},{id:'schedule',l:'📅 Schedule'},{id:'deliveries',l:'🚚 Deliveries'},{id:'overhead',l:'🏢 Overhead & Expenses'},{id:'otherrev',l:'💰 Other Rev'},{id:'margins',l:'📖 Price Book'},{id:'monthlycomp',l:'📈 Monthly Compare'},{id:'todo',l:'✅ To-Do'},{id:'logs',l:'📋 Logs'},{id:'storesettings',l:'⚙️ Store Settings'}],
+  lead:    [{id:'daily',l:'📋 Daily'},{id:'fuel',l:'⛽ Fuel'},{id:'inventory',l:'⚑ Out of Stock'},{id:'deliveries',l:'🚚 Deliveries'},{id:'myhours',l:'⏱ My Hours'},{id:'myschedule',l:'📅 My Schedule'}],
+  employee:[{id:'daily',l:'📋 Daily'},{id:'fuel',l:'⛽ Fuel'},{id:'inventory',l:'⚑ Out of Stock'},{id:'deliveries',l:'🚚 Deliveries'},{id:'myhours',l:'⏱ My Hours'},{id:'myschedule',l:'📅 My Schedule'}]
 };
 
 // ---- LOGIN ----
@@ -2609,7 +2365,7 @@ function showTab(id){
     const fdDate=document.getElementById('fd-date');if(fdDate&&!fdDate.value)fdDate.value=localDate();
   }
   if(id==='logs')loadLogs();
-  if(id==='inventory')invOpen();
+  if(id==='inventory')loadInvFlags();
   if(id==='scratch'){
     loadGames().then(()=>loadScrBaseline().then(()=>renderScrRows()));
     const hc = document.getElementById('scrHistoryCard');
@@ -2810,19 +2566,12 @@ async function loadDashboard(){
     const scrMTD = scrAll.filter(d=>d.type==='count'&&d.soldBySlot&&Object.keys(d.soldBySlot).length>0&&d.date>=mtdStart&&d.date<=mtdEnd);
     const scrRevenue = scrMTD.reduce((s,d)=>s+(d.totalRevenue||0),0);
 
-    // Inventory flags
+    // Out-of-stock flags
     let openFlags=0;
     try{
       const invSnap=await getDocs(query(sc('inventoryFlags'),orderBy('timestamp','desc'),limit(100)));
       openFlags=invSnap.docs.filter(d=>d.data().resolved===false||d.data().resolved===undefined).length;
     }catch(e2){}
-
-    // Inventory tracker: out-of-stock + low items
-    let invOutNames=[], invLowCt=0;
-    try{
-      const invSnap2=await window.F.getDocs(sc('inventoryItems'));
-      invSnap2.docs.forEach(d=>{const it={id:d.id,...d.data()};const st=invStatus(it);if(st==='out')invOutNames.push(it.name||'Item');else if(st==='low')invLowCt++;});
-    }catch(e4){}
 
     const urgLics=lics.filter(l=>!l.ack&&du(l.due)<=30);
     const incidents=allReports.filter(r=>r.incidents&&r.incidents.trim()!=''&&r.date>=mtdStart&&r.date<=mtdEnd).slice(0,4);
@@ -2893,16 +2642,13 @@ async function loadDashboard(){
 
       ${todoDashHtml}
 
-      ${(isCurrentMonth&&(urgLics.length||openFlags||invOutNames.length||invLowCt))?`
+      ${(isCurrentMonth&&(urgLics.length||openFlags))?`
       <div style="background:var(--red-light);border:1px solid #f7c1c1;border-radius:var(--rl);padding:13px 16px;margin-bottom:12px;display:flex;align-items:flex-start;gap:10px">
         <div style="font-size:18px;margin-top:1px">⚑</div>
         <div>
           <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:4px">Needs your attention</div>
           ${urgLics.map(l=>`<div style="font-size:12px;color:var(--red);margin-bottom:2px">• ${l.name} — ${du(l.due)<0?'OVERDUE':du(l.due)+'d left'}</div>`).join('')}
-          ${openFlags?`<div style="font-size:12px;color:var(--red);margin-bottom:2px">• ${openFlags} open low-inventory flag${openFlags>1?'s':''}</div>`:''}
-          ${invOutNames.slice(0,5).map(n=>`<div style="font-size:12px;color:var(--red);margin-bottom:2px">• 📦 ${invEsc(n)} — out of stock</div>`).join('')}
-          ${invOutNames.length>5?`<div style="font-size:12px;color:var(--red);margin-bottom:2px">• …and ${invOutNames.length-5} more out of stock</div>`:''}
-          ${invLowCt?`<div style="font-size:12px;color:var(--red);margin-bottom:2px;cursor:pointer" onclick="invCurView='order';showTab('inventory')">• 📦 ${invLowCt} item${invLowCt>1?'s':''} running low — view order list →</div>`:''}
+          ${openFlags?`<div style="font-size:12px;color:var(--red);margin-bottom:2px;cursor:pointer" onclick="showTab('inventory')">• ${openFlags} item${openFlags>1?'s':''} flagged out of stock →</div>`:''}
         </div>
       </div>`:''}
 
@@ -4198,1001 +3944,46 @@ function addLic(){
   saveLicsPersist();checkComp();toast('✓ License added');
 }
 
-// ---- INVENTORY ----
+// ---- OUT OF STOCK FLAGS ----
+function invEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function flagInv(){
-  const item=document.getElementById('invItem').value.trim();
-  const note=document.getElementById('invNote')?.value.trim()||'';
+  const el=document.getElementById('invItem');
+  const item=el.value.trim();
   if(!item){toast('Enter item name');return;}
+  el.value=''; // clear right away so a double tap can't flag it twice
   try{
     await window.F.addDoc(sc('inventoryFlags'),{
-      item, note, employee:CU.name, resolved:false,
-      resolvedBy:'', operatorNote:'',
+      item, employee:CU.name, resolved:false,
       date:localDate(),
       timestamp:window.F.serverTimestamp()
     });
-    document.getElementById('invItem').value='';
-    if(document.getElementById('invNote')) document.getElementById('invNote').value='';
-    toast('✓ Item flagged!');
+    toast('✓ Flagged as out');
     loadInvFlags();
-  }catch(e){toast('Error flagging item');}
+  }catch(e){console.error(e);if(!el.value)el.value=item;toast('Error flagging item');}
 }
 async function resFlag(id){
   try{
-    const noteEl=document.getElementById('opnote-'+id);
-    const opNote=noteEl?noteEl.value.trim():'';
-    await window.F.updateDoc(sd('inventoryFlags',id),{
-      resolved:true,
-      resolvedBy:CU.name,
-      operatorNote:opNote,
-      resolvedDate:localDate()
-    });
-    toast('✓ Flag resolved');
+    await window.F.updateDoc(sd('inventoryFlags',id),{resolved:true,resolvedBy:CU.name,resolvedDate:localDate()});
+    toast('✓ Back in stock');
     loadInvFlags();
-  }catch(e){toast('Error resolving flag');}
+  }catch(e){console.error(e);toast('Error updating flag');}
 }
 async function loadInvFlags(){
   try{
-    // Fetch all flags, filter in JS to avoid Firestore index requirement
+    // Fetch recent flags, filter in JS to avoid Firestore index requirement
     const snap=await window.F.getDocs(window.F.query(sc('inventoryFlags'),window.F.orderBy('timestamp','desc'),window.F.limit(100)));
-    const allDocs=snap.docs.map(d=>({id:d.id,...d.data()}));
-    const active=allDocs.filter(x=>x.resolved===false||x.resolved===undefined);
+    const active=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>!x.resolved);
     const el=document.getElementById('invList'),cnt=document.getElementById('invCnt');
-    if(!active.length){
-      el.innerHTML='<div class="empty"><div class="ei">✓</div>No active flags</div>';
-      cnt.style.display='none';
-    } else {
-      cnt.style.display='inline-flex';cnt.textContent=active.length;
-      const isOp=CU&&CU.role==='operator';
-      el.innerHTML=active.map(x=>{
-        const noteHtml=x.note?`<div style="font-size:12px;color:var(--text2);margin-top:2px">📝 ${x.note}</div>`:'';
-        const opNoteForm=isOp?`
-          <div style="margin-top:8px;display:flex;gap:6px">
-            <input placeholder="Add note before resolving (optional)..." id="opnote-${x.id}" style="flex:1;font-size:12px;padding:6px 8px" />
-            <button class="bsm" onclick="resFlag('${x.id}')">Resolve</button>
-          </div>`:`<button class="bsm" style="margin-top:6px" onclick="resFlag('${x.id}')">Mark resolved</button>`;
-        return`<div class="irow" style="flex-direction:column;align-items:stretch">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
-            <div style="flex:1">
-              <div style="font-size:15px;font-weight:600;color:var(--text)">${x.item||'Unknown item'}</div>
-              ${noteHtml}
-              <div style="font-size:11px;color:var(--text3);margin-top:3px">Flagged by <strong>${x.employee||'Unknown'}</strong> · ${x.date||''}</div>
-            </div>
-            <span class="badge bred" style="flex-shrink:0">Low</span>
-          </div>
-          ${opNoteForm}
-        </div>`;
-      }).join('');
-    }
-
-    // Show recently resolved for operator
-    const isOp=CU&&CU.role==='operator';
-    if(isOp){
-      const today=localDate();
-      const resolved=allDocs.filter(x=>x.resolved===true&&x.resolvedDate===today);
-      const rc=document.getElementById('resolvedCard');
-      const rl=document.getElementById('resolvedList');
-      if(rc&&rl){
-        if(resolved.length){
-          rc.style.display='block';
-          rl.innerHTML=resolved.map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="text-decoration:line-through;color:var(--text3)">${x.item}</span>${x.operatorNote?' — <span style="color:var(--text2)">'+x.operatorNote+'</span>':''}<div style="font-size:11px;color:var(--text3)">Resolved by ${x.resolvedBy||'Unknown'}</div></div>`).join('');
-        } else {
-          rc.style.display='none';
-        }
-      }
-    }
+    cnt.style.display=active.length?'inline-flex':'none';cnt.textContent=active.length;
+    el.innerHTML=active.length?active.map(x=>`<div class="irow">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:15px;font-weight:600">${invEsc(x.item||'Unknown item')}</div>
+          ${x.note?`<div style="font-size:12px;color:var(--text2);margin-top:2px">📝 ${invEsc(x.note)}</div>`:''}
+          <div style="font-size:11px;color:var(--text3);margin-top:3px">Flagged by ${invEsc(x.employee||'Unknown')} · ${invEsc(x.date||'')}</div>
+        </div>
+        <button class="bsm" onclick="resFlag('${x.id}')">Back in stock</button>
+      </div>`).join(''):'<div class="empty"><div class="ei">✓</div>Nothing flagged</div>';
   }catch(e){console.error('loadInvFlags error',e);}
-}
-
-// ---- INVENTORY TRACKER (scan / count / receive / order list) ----
-// Collections (scoped via sc/sd): inventoryItems, inventoryLog
-const INV_DEFAULT_CATS=[{id:'tobacco',name:'Tobacco'},{id:'cigs',name:'Cigs'},{id:'beer',name:'Beer'},{id:'beverage',name:'Beverages'},{id:'deli',name:'Deli'},{id:'grocery',name:'Grocery & Household'}];
-// Categories live in stores/{storeId}/settings/main -> inventoryCategories (operator can add / rename / remove)
-function invCats(){const c=window.storeSettings&&window.storeSettings.inventoryCategories;return(Array.isArray(c)&&c.length)?c:INV_DEFAULT_CATS;}
-function invCatName(k){const c=invCats().find(x=>x.id===k);return c?c.name:((k&&k!=='other')?k:'Other');}
-let invCatFilter='';
-let invStockFilter=''; // '', 'in', 'low', 'out'
-const invOpenCats=new Set(); // categories expanded on the Items list (all start collapsed)
-let invItems=[], invMap={}, invMode='count', invSess=[], invPending='', invOutLog=[], invCurView='scan';
-
-let invOpenLog=[]; // cases / cartons opened this session (for Undo)
-let invRecvLog=[]; // receipts saved from the Scan view this session (for Undo)
-let invNewTarget='inv'; // where a newly-created/linked barcode goes: 'inv' (Scan view) or 'dl' (delivery form)
-function invEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-// UPC-A (12) and EAN-13 (13) differ by a leading zero; compare without leading zeros
-function invKey(code){return String(code||'').replace(/\D/g,'').replace(/^0+/,'');}
-// Inventory is counted in whole cases; cigarettes in cartons
-function invUnitWord(it,n){const w=(it&&it.category==='cigs')?'carton':'case';return n===1?w:w+'s';}
-function invCatUnits(cat){return cat==='cigs'?'cartons':'cases';}
-function invTotal(it){return (Number(it.front)||0)+(Number(it.back)||0);}
-function invLowAt(it){return (it.lowAt!=null&&it.lowAt!=='')?Number(it.lowAt):Math.floor((Number(it.par)||0)/2);}
-function invStatus(it){
-  if(it.out)return 'out';
-  const par=Number(it.par)||0;
-  if(par>0&&invTotal(it)<=invLowAt(it))return 'low';
-  return 'ok';
-}
-// What the Items list shows: 'out' (flagged), 'none' (zero on file), 'low', 'in'
-function invLevel(it){if(it.out)return 'out';if(invTotal(it)<=0)return 'none';return invStatus(it)==='low'?'low':'in';}
-function invStockMatch(it,f){const l=invLevel(it);return !f||(f==='in'?(l==='in'||l==='low'):f==='out'?(l==='out'||l==='none'):l===f);}
-function invOrderQty(it){return Math.max(0,(Number(it.par)||0)-invTotal(it));}
-function invCatRank(c){const i=invCats().findIndex(x=>x.id===c);return i<0?99:i;}
-function invFocus(){
-  if(window.matchMedia&&matchMedia('(pointer:fine)').matches){const i=document.getElementById('invScan');if(i)i.focus();}
-}
-function invReindex(){
-  invItems.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-  invMap={};
-  invItems.forEach(it=>(it.barcodes||[]).forEach(b=>{
-    const k=invKey(b.code);if(k)invMap[k]={item:it,pack:1}; // every barcode = 1 case / carton
-  }));
-}
-async function loadInvItems(){
-  try{
-    const snap=await window.F.getDocs(sc('inventoryItems'));
-    invItems=snap.docs.map(d=>({id:d.id,...d.data()}));
-    invReindex();
-  }catch(e){console.error('loadInvItems',e);toast('Could not load inventory items');}
-}
-function invLogEntry(it,type,loc,qty,before,after){
-  return {itemId:it.id,name:it.name||'',cat:it.category||'',type,loc:loc||'',qty,before,after,by:(CU&&CU.name)||'',date:localDate(),ts:window.F.serverTimestamp()};
-}
-
-// ---- navigation ----
-async function invOpen(){
-  const cb=document.getElementById('invCatBtn');if(cb)cb.style.display=(CU&&CU.role==='operator')?'':'none';
-  invFillCatSelects();
-  invCamInit();
-  const ot=document.getElementById('invOpenedTab');if(ot)ot.style.display=(CU&&CU.role==='operator')?'':'none';
-  if(CU&&CU.role==='operator')invOpenedBadge();
-  await loadInvItems();
-  invSetMode(invMode,true);
-  invView(invCurView);
-  loadInvFlags();
-}
-function invView(v){
-  invCurView=v;
-  document.querySelectorAll('.inv-sub').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
-  document.querySelectorAll('.inv-view').forEach(el=>{el.style.display=(el.id==='invV-'+v)?'':'none';});
-  if(v==='scan'){invRenderSess();invFocus();}
-  if(v==='items')invRenderItems();
-  if(v==='order')invRenderOrder();
-  if(v==='opened')loadInvOpened();
-  if(v==='flags')loadInvFlags();
-}
-
-// ---- scan mode ----
-function invHint(){
-  if(invMode==='count')return 'Count what you have, in whole cases (cigarettes: cartons). Each scan adds 1 — or type the number. Save sets the stock for the items you scanned.';
-  if(invMode==='receive')return 'Scan each case / carton from a delivery. Each scan adds 1 to stock.';
-  if(invMode==='open')return 'Scan each case / carton as you open it. It comes off the stock count and is logged with your name and the time.';
-  return 'Scan an item that is gone. It is flagged out immediately and shows on the order list and Dashboard.';
-}
-function invSetMode(m,force){
-  if(!force&&m!==invMode){
-    if(invSess.length&&!confirm('Discard '+invSess.length+' unsaved scan(s)?'))return;
-    invSess=[];
-  }
-  invMode=m;
-  document.querySelectorAll('#invModeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
-  document.getElementById('invModeHint').textContent=invHint();
-  invNewCancel();
-  invRenderSess();
-  invFocus();
-}
-// A query made of 4+ digits also matches saved barcodes (full or partial)
-function invCodeQuery(q){const d=String(q||'').replace(/[\s-]/g,'');return /^\d{4,}$/.test(d)?d:'';}
-function invCodeExact(it,d){const k=invKey(d);return !!k&&(it.barcodes||[]).some(b=>invKey(b.code)===k);}
-function invMatches(it,q){
-  if((it.name||'').toLowerCase().includes(q.toLowerCase()))return true;
-  const d=invCodeQuery(q);
-  return !!d&&(invCodeExact(it,d)||(it.barcodes||[]).some(b=>String(b.code).includes(d)));
-}
-function invSearch(q,cat){
-  const d=invCodeQuery(q);
-  const m=invItems.filter(it=>(!cat||it.category===cat)&&invMatches(it,q));
-  if(d)m.sort((a,b)=>invCodeExact(b,d)-invCodeExact(a,d));
-  return m.slice(0,6);
-}
-function invScanKey(e){
-  if(e.key!=='Enter')return;
-  e.preventDefault();
-  const el=e.target,v=el.value.trim();
-  if(!v)return;
-  if(/^\d{6,}$/.test(v)){
-    el.value='';document.getElementById('invSuggest').innerHTML='';
-    invOnBarcode(v);return;
-  }
-  const m=invSearch(v);
-  if(m.length)invPick(m[0].id);
-  else toast('No match — scan a barcode to add the item');
-}
-function invScanInput(){
-  const v=document.getElementById('invScan').value.trim(),box=document.getElementById('invSuggest');
-  if(!v){box.innerHTML='';return;}
-  box.innerHTML=invSearch(v).map(it=>`<button class="inv-sug" onclick="invPick('${it.id}')">${invEsc(it.name)} <span>${invEsc(invCatName(it.category))}</span></button>`).join('');
-}
-function invPick(id){
-  document.getElementById('invScan').value='';
-  document.getElementById('invSuggest').innerHTML='';
-  const it=invItems.find(x=>x.id===id);
-  if(it)invApply(it,1);
-  invFocus();
-}
-function invRoute(it,qty,target){
-  if(target==='dl')dlStockAdd(it,qty);
-  else if(target==='search')invShowCode(((it.barcodes||[]).slice(-1)[0]||{}).code||it.name);
-  else invApply(it,qty);
-}
-function invShowCode(v){document.getElementById('invItemSearch').value=v;invRenderItems();}
-function invItemSearchKey(e){
-  if(e.key!=='Enter')return;
-  e.preventDefault();
-  const el=e.target,d=invCodeQuery(el.value.trim());
-  invRenderItems();
-  if(d&&d.length>=6){if(!invItems.some(it=>invMatches(it,d)))invNewOpen(d,'search');else el.select();} // select so the next scan replaces it
-}
-function invOnBarcode(code,target){
-  target=target||'inv';
-  const hit=invMap[invKey(code)];
-  if(hit){invRoute(hit.item,hit.pack,target);return;}
-  invNewOpen(code,target);
-}
-function invApply(it,qty){
-  if(invMode==='out'){invMarkOut(it);return;}
-  if(invMode==='open'){invOpenCarton(it);return;}
-  const r=invSess.find(x=>x.id===it.id);
-  if(r)r.qty+=qty;else invSess.unshift({id:it.id,qty});
-  invRenderSess();
-}
-function invSetQty(id,v){const r=invSess.find(x=>x.id===id);if(r)r.qty=Math.max(0,parseInt(v)||0);}
-function invRemoveRow(id){invSess=invSess.filter(x=>x.id!==id);invRenderSess();invFocus();}
-
-function invRenderSess(){
-  const el=document.getElementById('invSessList'),foot=document.getElementById('invSessFoot'),ttl=document.getElementById('invSessTitle');
-  if(!el)return;
-  if(invMode==='out'){
-    ttl.textContent='Flagged out this session';
-    foot.innerHTML='';
-    el.innerHTML=invOutLog.length?invOutLog.map(id=>{
-      const it=invItems.find(x=>x.id===id);if(!it)return'';
-      return `<div class="irow"><div style="font-size:14px;font-weight:600">${invEsc(it.name)}</div>${it.out?`<button class="bsm" onclick="invUndoOut('${id}')">Undo</button>`:'<span class="badge">cleared</span>'}</div>`;
-    }).join(''):'<div class="empty"><div class="ei">📦</div>Scan an item that is out of stock</div>';
-    return;
-  }
-  if(invMode==='open'){
-    ttl.textContent='Opened this session';
-    foot.innerHTML='';
-    el.innerHTML=invOpenLog.length?invOpenLog.map(r=>`<div class="irow"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;${r.undone?'text-decoration:line-through;color:var(--text3)':''}">${invEsc(r.name)}</div><div style="font-size:11px;color:var(--text3)">${invEsc(r.time)}${r.warn?' · ⚠ stock showed 0':''}</div></div>${r.undone?'<span class="badge">undone</span>':`<button class="bsm" onclick="invUndoOpen('${r.logId}')">Undo</button>`}</div>`).join(''):'<div class="empty"><div class="ei">📦</div>Scan a case or carton as you open it</div>';
-    return;
-  }
-  ttl.textContent=invMode==='count'?'Counting':'Receiving';
-  const recent=invMode==='receive'?invRecvHtml():'';
-  if(!invSess.length){el.innerHTML='<div class="empty"><div class="ei">📷</div>Scan items to start</div>';foot.innerHTML=recent;return;}
-  el.innerHTML=invSess.map(r=>{
-    const it=invItems.find(x=>x.id===r.id);if(!it)return'';
-    return `<div class="irow"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">${invEsc(it.name)}</div><div style="font-size:11px;color:var(--text3)">In stock: ${invTotal(it)} ${invUnitWord(it,invTotal(it))}</div></div><input type="number" class="inv-qty" min="0" value="${r.qty}" oninput="invSetQty('${r.id}',this.value)" /><button class="bdsm" onclick="invRemoveRow('${r.id}')">✕</button></div>`;
-  }).join('');
-  foot.innerHTML=`<button class="btn bprimary" id="invSaveBtn" style="margin-top:12px" onclick="invSave()">${invMode==='count'?'Save count':'Save received'} (${invSess.length} item${invSess.length>1?'s':''})</button>`+recent;
-}
-
-async function invSave(){
-  const btn=document.getElementById('invSaveBtn');
-  if(!invSess.length||(btn&&btn.disabled))return;
-  if(btn)btn.disabled=true;
-  const date=localDate();
-  const applied=[];
-  try{
-    const rows=invSess.slice();
-    for(let i=0;i<rows.length;i+=200){
-      const b=window.F.writeBatch(window.db),saved=[];
-      rows.slice(i,i+200).forEach(r=>{
-        const it=invItems.find(x=>x.id===r.id);if(!it)return;
-        const q=Math.max(0,Math.round(Number(r.qty)||0));
-        if(invMode==='receive'&&q<1)return;
-        const before=invTotal(it);
-        const after=invMode==='count'?q:before+q;
-        // stock is kept in `back`; a count also clears any quantity saved under the old `front` field
-        const upd={};
-        if(invMode==='count'){upd.back=q;upd.front=0;upd.lastCountedAt=date;}
-        else upd.back=window.F.increment(q);
-        let out=!!it.out;
-        if(after>0)out=false;
-        else if(invMode==='count'){out=true;}
-        if(out!==!!it.out){
-          upd.out=out;
-          if(out){upd.outAt=date;upd.outBy=(CU&&CU.name)||'';}
-        }
-        b.update(sd('inventoryItems',it.id),upd);
-        const logRef=window.F.doc(sc('inventoryLog'));
-        b.set(logRef,invLogEntry(it,invMode,'',q,before,after));
-        if(invMode==='receive')saved.push({logId:logRef.id,name:it.name||'',cat:it.category||'',qty:q,undone:false,time:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})});
-        applied.push({it,q,out});
-      });
-      await b.commit();
-      invRecvLog.unshift(...saved);
-    }
-    applied.forEach(a=>{if(invMode==='count'){a.it.back=a.q;a.it.front=0;a.it.lastCountedAt=date;}else a.it.back=(Number(a.it.back)||0)+a.q;a.it.out=a.out;});
-    invSess=[];
-    toast('✓ '+(invMode==='count'?'Count saved':'Delivery received')+' ('+applied.length+')');
-    invRenderSess();invFocus();
-  }catch(e){
-    console.error('invSave',e);toast('Error saving — try again');
-    if(btn)btn.disabled=false;
-  }
-}
-
-async function invMarkOut(it){
-  if(it.out){toast(it.name+' is already flagged out');return;}
-  try{
-    const b=window.F.writeBatch(window.db);
-    b.update(sd('inventoryItems',it.id),{out:true,outAt:localDate(),outBy:(CU&&CU.name)||''});
-    b.set(window.F.doc(sc('inventoryLog')),invLogEntry(it,'out','',0,invTotal(it),invTotal(it)));
-    await b.commit();
-    it.out=true;it.outAt=localDate();
-    invOutLog=invOutLog.filter(x=>x!==it.id);invOutLog.unshift(it.id);
-    toast('⚑ '+it.name+' flagged out');
-    invRenderSess();
-  }catch(e){console.error(e);toast('Error flagging item');}
-}
-async function invUndoOut(id){
-  const it=invItems.find(x=>x.id===id);if(!it)return;
-  try{
-    const b=window.F.writeBatch(window.db);
-    b.update(sd('inventoryItems',id),{out:false});
-    b.set(window.F.doc(sc('inventoryLog')),invLogEntry(it,'adjust','',0,invTotal(it),invTotal(it)));
-    await b.commit();
-    it.out=false;toast('Out flag cleared');invRenderSess();
-  }catch(e){console.error(e);toast('Error');}
-}
-
-// ---- undo a receipt saved from the Scan view ----
-// (stock added through a delivery log is reversed by deleting that delivery)
-function invRecvHtml(){
-  if(!invRecvLog.length)return '';
-  return '<div class="inv-cat" style="margin-top:14px">Saved this session</div>'+invRecvLog.map(r=>`<div class="irow"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;${r.undone?'text-decoration:line-through;color:var(--text3)':''}">${invEsc(r.name)}</div><div style="font-size:11px;color:var(--text3)">${r.qty} ${invUnitWord({category:r.cat},r.qty)} · ${invEsc(r.time)}</div></div>${r.undone?'<span class="badge">undone</span>':`<button class="bsm" onclick="invUndoReceive('${r.logId}')">Undo</button>`}</div>`).join('');
-}
-let invUndoBusy=false;
-async function invUndoReceive(logId){
-  if(invUndoBusy)return;
-  invUndoBusy=true;
-  const F=window.F;
-  try{
-    // read fresh: another device may have undone it, counted the item or changed its stock
-    const snap=await F.getDoc(sd('inventoryLog',logId));
-    const r=snap.exists()?snap.data():null;
-    if(!r||r.type!=='receive'||r.deliveryId){toast('This entry can’t be undone here');return;}
-    if(r.undone){invMarkUndone(logId,r.undoneBy);toast('Already undone');return;}
-    const [itSnap,hist]=await Promise.all([
-      F.getDoc(sd('inventoryItems',r.itemId)),
-      F.getDocs(F.query(sc('inventoryLog'),F.where('itemId','==',r.itemId)))
-    ]);
-    const item=itSnap.exists()?itSnap.data():null;
-    // a count saved after this receipt already set the real stock, so leave stock alone
-    const ms=x=>(x.ts&&x.ts.toMillis)?x.ts.toMillis():0;
-    const counted=hist.docs.some(d=>{const x=d.data();return x.type==='count'&&((x.date||'')>(r.date||'')||ms(x)>ms(r));});
-    const qty=Number(r.qty)||0,unit=invUnitWord({category:r.cat||(item&&item.category)},qty);
-    const note=!item?'The item was deleted, so only the monthly total changes.'
-      :counted?'This item was counted afterwards, so stock stays as counted. Only the monthly total changes.'
-      :'This also takes them back out of stock.';
-    if(!confirm('Undo receiving '+qty+' '+unit+' of '+(r.name||'this item')+'?\n\n'+note))return;
-    const by=(CU&&CU.name)||'';
-    const b=F.writeBatch(window.db);
-    b.update(sd('inventoryLog',logId),{undone:true,undoneBy:by,undoneDate:localDate()});
-    let upd=null;
-    if(item&&!counted){
-      const back=Number(item.back)||0,front=Number(item.front)||0;
-      const offBack=Math.min(back,qty),offFront=Math.min(front,qty-offBack); // never below zero
-      upd={back:back-offBack,front:front-offFront};
-      if(upd.back+upd.front<=0){upd.out=true;upd.outAt=localDate();upd.outBy=by;}
-      b.update(sd('inventoryItems',r.itemId),upd);
-    }
-    await b.commit();
-    const local=invItems.find(x=>x.id===r.itemId);
-    if(local&&upd)Object.assign(local,upd);
-    invMarkUndone(logId,by);
-    toast('Undone');
-  }catch(e){console.error('invUndoReceive',e);toast('Error undoing — try again');}
-  finally{invUndoBusy=false;}
-}
-function invMarkUndone(logId,by){
-  invRecvLog.forEach(x=>{if(x.logId===logId)x.undone=true;});
-  if(invTotData)invTotData.received.forEach(x=>{if(x.id===logId){x.undone=true;x.undoneBy=by||'';}});
-  invRenderSess();invRenderTotals();
-}
-
-// ---- unknown barcode: create item or link to an existing one ----
-function invNewOpen(code,target){
-  invNewTarget=target||'inv';
-  invPending=code;
-  document.getElementById('invNewCode').textContent=code;
-  const sel=document.getElementById('invNewLink');
-  sel.innerHTML='<option value="">➕ New item</option>'+invItems.map(it=>`<option value="${it.id}">${invEsc(it.name)}</option>`).join('');
-  document.getElementById('invNewName').value='';
-  document.getElementById('invNewPar').value='';
-  document.getElementById('invNewFields').style.display='';
-  if(invCatFilter)document.getElementById('invNewCat').value=invCatFilter;
-  document.getElementById('invNewSheet').style.display='flex';
-  document.getElementById('invNewName').focus();
-}
-function invNewLinkChg(){
-  document.getElementById('invNewFields').style.display=document.getElementById('invNewLink').value?'none':'';
-}
-function invNewCancel(){
-  invPending='';
-  const c=document.getElementById('invNewSheet');if(c)c.style.display='none';
-  invFocus();
-}
-async function invNewSave(){
-  const code=invPending;if(!code)return;
-  const pack=1; // inventory is counted in whole cases / cartons
-  const link=document.getElementById('invNewLink').value;
-  try{
-    let it;
-    if(link){
-      it=invItems.find(x=>x.id===link);if(!it)return;
-      const bc=[...(it.barcodes||[]),{code}];
-      await window.F.updateDoc(sd('inventoryItems',link),{barcodes:bc});
-      it.barcodes=bc;
-    }else{
-      const name=document.getElementById('invNewName').value.trim();
-      if(!name){toast('Enter an item name');return;}
-      const data={
-        name,category:document.getElementById('invNewCat').value,
-        par:Math.max(0,parseInt(document.getElementById('invNewPar').value)||0),
-        barcodes:[{code}],front:0,back:0,out:false,
-        createdAt:localDate(),createdBy:(CU&&CU.name)||''
-      };
-      const ref=await window.F.addDoc(sc('inventoryItems'),data);
-      it={id:ref.id,...data};invItems.push(it);
-    }
-    invReindex();
-    const tgt=invNewTarget;
-    invNewCancel();
-    invRoute(it,pack,tgt);
-  }catch(e){console.error(e);toast('Error saving item');}
-}
-
-// ---- items list / editor (operator edits) ----
-let invEditAnchor=null; // where the open item form sits: {type:'cat',id} or {type:'item',id}
-function invRenderItems(){
-  const el=document.getElementById('invItemList');if(!el)return;
-  // park the form before re-rendering so it isn't destroyed
-  const wrap=document.getElementById('invEditWrap'),home=document.getElementById('invEditHome');
-  if(wrap&&home&&wrap.parentElement!==home)home.appendChild(wrap);
-  const q=(document.getElementById('invItemSearch').value||'').trim();
-  const isOp=CU&&CU.role==='operator';
-  const chips=document.getElementById('invCatChips');
-  if(chips)chips.innerHTML=[['','All']].concat(invCats().map(c=>[c.id,c.name])).map(([k,l])=>{
-    const n=k?invItems.filter(it=>it.category===k).length:invItems.length;
-    return `<button class="inv-chip${invCatFilter===k?' on':''}" onclick="invSetCatFilter('${k}')">${invEsc(l)} <span>${n}</span></button>`;
-  }).join('');
-  // a barcode search looks everywhere, whatever category / stock filter is selected
-  const byCode=!!invCodeQuery(q)&&invItems.some(it=>invCodeExact(it,invCodeQuery(q)));
-  const inCat=invItems.filter(it=>byCode||!invCatFilter||it.category===invCatFilter);
-  const seg=document.getElementById('invStockSeg');
-  if(seg)seg.innerHTML=[['','All'],['in','In stock'],['low','Low'],['out','Out']].map(([k,l])=>`<button class="${invStockFilter===k?'on':''}" onclick="invSetStockFilter('${k}')">${l} <span style="opacity:.6">${inCat.filter(it=>invStockMatch(it,k)).length}</span></button>`).join('');
-  const rank={in:0,low:1,out:2,none:3};
-  const list=inCat.filter(it=>(!q||invMatches(it,q))&&(byCode||invStockMatch(it,invStockFilter)))
-    .sort((a,b)=>rank[invLevel(a)]-rank[invLevel(b)]); // what's on the shelf first, A–Z within each group
-  let cats;
-  if(isOp&&!q&&!invStockFilter){
-    // operators see every category (so they can add to an empty one)
-    cats=invCats().map(c=>c.id).filter(id=>!invCatFilter||id===invCatFilter);
-    list.forEach(it=>{const c=it.category||'other';if(!cats.includes(c))cats.push(c);});
-  }else{
-    cats=[...new Set(list.map(it=>it.category||'other'))].sort((a,b)=>invCatRank(a)-invCatRank(b));
-  }
-  if(!cats.length){
-    const d=invCodeQuery(q);
-    el.innerHTML='<div class="empty"><div class="ei">📦</div>'+(!invItems.length?'No items yet':d&&d.length>=6?`No item has this barcode<br><button class="bsm" style="margin-top:10px" onclick="invNewOpen('${d}','search')">Add or link it</button>`:'No matches')+'</div>';
-    return;
-  }
-  el.innerHTML=cats.map(c=>{
-    const items=list.filter(it=>(it.category||'other')===c);
-    const open=!!(q||invStockFilter||invCatFilter)||invOpenCats.has(c); // searching or filtering opens the matches
-    const count=l=>items.filter(it=>invLevel(it)===l).length;
-    const nIn=count('in')+count('low'),nLow=count('low'),nOut=count('out');
-    const sum=(nIn?`<span class="badge bgrn">${nIn} in stock</span>`:'')+(nLow?`<span class="badge bamb">${nLow} low</span>`:'')+(nOut?`<span class="badge bred">${nOut} out</span>`:'');
-    const hdr=`<div class="inv-cat-hdr" id="invCatHdr-${invEsc(c)}"><button class="inv-cat-toggle" aria-expanded="${open}" onclick="invToggleCat('${invEsc(c)}')"><span class="inv-caret">${open?'▾':'▸'}</span><span class="inv-cat">${invEsc(invCatName(c))} <span style="opacity:.6">${items.length}</span></span>${sum}</button>${isOp?`<button class="bsm" onclick="invEditOpen('','${invEsc(c)}')">+ Add item</button>`:''}</div>`;
-    if(!open)return hdr;
-    const rows=items.length?items.map(it=>{
-      const lv=invLevel(it),tot=invTotal(it);
-      const note={out:'Out',low:'Low',none:'None in stock',in:'In stock'}[lv];
-      return `<div class="irow" id="invRow-${it.id}"><div class="inv-stock ${lv}"><strong>${tot}</strong><span>${invUnitWord(it,tot)}</span></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;${lv==='none'?'color:var(--text2)':''}">${invEsc(it.name)}</div><div style="font-size:12px;color:var(--text3)">${note}${Number(it.par)?' · Par '+Number(it.par):''}</div></div>${isOp?`<button class="bsm" onclick="invEditOpen('${it.id}')">✏️</button><button class="bdsm" onclick="invDelete('${it.id}')">✕</button>`:''}</div>`;
-    }).join(''):'<div style="font-size:12px;color:var(--text3);padding:4px 0 8px">No items yet</div>';
-    return hdr+rows;
-  }).join('');
-  // put the open form right under the category header (new item) or the item row (edit)
-  if(wrap&&wrap.style.display!=='none'&&invEditAnchor){
-    const anchor=document.getElementById(invEditAnchor.type==='cat'?'invCatHdr-'+invEditAnchor.id:'invRow-'+invEditAnchor.id);
-    if(anchor)anchor.after(wrap);
-  }
-}
-function invSetCatFilter(k){invCatFilter=k;invRenderItems();}
-function invSetStockFilter(k){invStockFilter=k;invRenderItems();}
-function invToggleCat(c){
-  // while a search / filter holds everything open there is nothing to toggle
-  if(document.getElementById('invItemSearch').value.trim()||invStockFilter||invCatFilter)return;
-  if(invOpenCats.has(c))invOpenCats.delete(c);else invOpenCats.add(c);
-  invRenderItems();
-}
-function invFillCatSelects(){
-  ['invNewCat','invEditCat'].forEach(id=>{
-    const s=document.getElementById(id);if(!s)return;
-    const cur=s.value;
-    s.innerHTML=invCats().map(c=>`<option value="${invEsc(c.id)}">${invEsc(c.name)}</option>`).join('');
-    if(invCats().some(c=>c.id===cur))s.value=cur;
-  });
-}
-function invCatMgrToggle(){
-  const w=document.getElementById('invCatMgr');
-  const open=w.style.display!=='none';
-  w.style.display=open?'none':'block';
-  if(!open)invRenderCatMgr();
-}
-function invRenderCatMgr(){
-  const el=document.getElementById('invCatMgrList');if(!el)return;
-  el.innerHTML=invCats().map(c=>{
-    const n=invItems.filter(it=>it.category===c.id).length;
-    return `<div class="irow"><div style="flex:1;font-size:14px;font-weight:600">${invEsc(c.name)} <span style="font-size:12px;font-weight:400;color:var(--text3)">${n} item${n===1?'':'s'}</span></div><button class="bsm" onclick="invCatRename('${c.id}')">✏️</button><button class="bdsm" onclick="invCatDelete('${c.id}')">✕</button></div>`;
-  }).join('');
-}
-async function invSaveCats(list){
-  try{
-    await window.F.setDoc(window.F.doc(window.db,'stores',window.currentStoreId,'settings','main'),{inventoryCategories:list},{merge:true});
-    if(!window.storeSettings)window.storeSettings={};
-    window.storeSettings.inventoryCategories=list;
-    invFillCatSelects();invRenderCatMgr();invRenderItems();
-    return true;
-  }catch(e){console.error(e);toast('Error saving categories');return false;}
-}
-function invCatNameTaken(name,exceptId){return invCats().some(c=>c.id!==exceptId&&c.name.toLowerCase()===name.toLowerCase());}
-async function invCatAdd(){
-  const inp=document.getElementById('invCatNew');const name=inp.value.trim();
-  if(!name)return;
-  if(invCatNameTaken(name)){toast('That category already exists');return;}
-  let id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'cat';
-  const base=id;let i=2;while(invCats().some(c=>c.id===id))id=base+'-'+(i++);
-  if(await invSaveCats([...invCats(),{id,name}])){inp.value='';toast('✓ Category added');}
-}
-async function invCatRename(id){
-  const c=invCats().find(x=>x.id===id);if(!c)return;
-  const n=(prompt('Rename category',c.name)||'').trim();
-  if(!n||n===c.name)return;
-  if(invCatNameTaken(n,id)){toast('That category already exists');return;}
-  await invSaveCats(invCats().map(x=>x.id===id?{id,name:n}:x));
-}
-async function invCatDelete(id){
-  const c=invCats().find(x=>x.id===id);if(!c)return;
-  const used=invItems.filter(it=>it.category===id).length;
-  if(used){toast(used+' item'+(used===1?'':'s')+' use "'+c.name+'" — move them to another category first');return;}
-  if(invCats().length<=1){toast('Keep at least one category');return;}
-  if(!confirm('Delete category "'+c.name+'"?'))return;
-  if(invCatFilter===id)invCatFilter='';
-  await invSaveCats(invCats().filter(x=>x.id!==id));
-}
-function invEditUnitLabels(){
-  const u=invCatUnits(document.getElementById('invEditCat').value);
-  document.getElementById('invEditParLbl').textContent='Par ('+u+')';
-  document.getElementById('invEditLowLbl').textContent='Low alert at, in '+u+' (blank = half of par)';
-}
-function invEditCheckCode(){
-  const f=document.getElementById('invEditCode'),msg=document.getElementById('invEditCodeMsg');
-  const v=(f.value||'').replace(/\D/g,'');
-  if(!v){msg.textContent='';return true;}
-  const hit=invMap[invKey(v)],id=document.getElementById('invEditId').value;
-  if(hit&&hit.item.id!==id){msg.style.color='var(--red)';msg.textContent='⚠ Already used by "'+hit.item.name+'"';return false;}
-  msg.style.color='var(--green)';msg.textContent='✓ Barcode '+v;
-  return true;
-}
-function invEditCodeKey(e){
-  if(e.key!=='Enter')return;
-  e.preventDefault();
-  if(invEditCheckCode())document.getElementById('invEditName').focus();
-}
-function invEditOpen(id,cat){
-  const it=id?invItems.find(x=>x.id===id):null;
-  const catId=it?(it.category||invCats()[0].id):(cat||invCatFilter||invCats()[0].id);
-  invEditAnchor=it?{type:'item',id}:{type:'cat',id:catId};
-  invOpenCats.add(catId);
-  invFillCatSelects();
-  const codes=it?(it.barcodes||[]).map(b=>String(b.code)):[];
-  document.getElementById('invEditId').value=id||'';
-  document.getElementById('invEditTitle').textContent=it?'Edit item':'New '+invCatName(catId)+' item';
-  document.getElementById('invEditCode').value=codes[0]||'';
-  document.getElementById('invEditCodes').value=codes.slice(1).join('\n');
-  document.getElementById('invEditName').value=it?it.name||'':'';
-  const sel=document.getElementById('invEditCat');
-  sel.value=invCats().some(c=>c.id===catId)?catId:invCats()[0].id;
-  document.getElementById('invEditPar').value=it&&it.par?it.par:'';
-  document.getElementById('invEditLow').value=it&&it.lowAt!=null?it.lowAt:'';
-  document.getElementById('invEditCodeMsg').textContent='';
-  invEditUnitLabels();
-  document.getElementById('invEditWrap').style.display='block';
-  invRenderItems();
-  const w=document.getElementById('invEditWrap');if(w.scrollIntoView)w.scrollIntoView({block:'nearest',behavior:'smooth'});
-  document.getElementById(it?'invEditName':'invEditCode').focus();
-}
-function invEditCancel(){
-  document.getElementById('invEditWrap').style.display='none';
-  invEditAnchor=null;
-}
-async function invEditSave(){
-  const id=document.getElementById('invEditId').value;
-  const name=document.getElementById('invEditName').value.trim();
-  const main=(document.getElementById('invEditCode').value||'').replace(/\s/g,'');
-  const extra=document.getElementById('invEditCodes').value.split('\n').map(s=>s.replace(/\s/g,'')).filter(Boolean);
-  const all=[...(main?[main]:[]),...extra];
-  if(all.some(c=>!/^\d{6,}$/.test(c))){toast('Barcodes must be digits only (at least 6)');return;}
-  if(!name){toast('Enter an item name');document.getElementById('invEditName').focus();return;}
-  const seen=new Set(),codes=[];
-  for(const c of all){
-    const k=invKey(c);if(seen.has(k))continue;seen.add(k);
-    const hit=invMap[k];
-    if(hit&&hit.item.id!==id){toast(c+' already belongs to '+hit.item.name);return;}
-    codes.push({code:c});
-  }
-  const lowTxt=document.getElementById('invEditLow').value.trim();
-  const data={
-    name,category:document.getElementById('invEditCat').value,
-    par:Math.max(0,parseInt(document.getElementById('invEditPar').value)||0),
-    barcodes:codes
-  };
-  try{
-    if(id){
-      const upd={...data,lowAt:lowTxt===''?window.F.deleteField():Math.max(0,parseInt(lowTxt)||0)};
-      await window.F.updateDoc(sd('inventoryItems',id),upd);
-      const it=invItems.find(x=>x.id===id);
-      Object.assign(it,data);
-      if(lowTxt==='')delete it.lowAt;else it.lowAt=upd.lowAt;
-    }else{
-      const nd={...data,front:0,back:0,out:false,createdAt:localDate(),createdBy:(CU&&CU.name)||''};
-      if(lowTxt!=='')nd.lowAt=Math.max(0,parseInt(lowTxt)||0);
-      const ref=await window.F.addDoc(sc('inventoryItems'),nd);
-      invItems.push({id:ref.id,...nd});
-    }
-    invOpenCats.add(data.category);
-    invReindex();invEditCancel();invRenderItems();toast('✓ Item saved');
-  }catch(e){console.error(e);toast('Error saving item');}
-}
-async function invDelete(id){
-  const it=invItems.find(x=>x.id===id);if(!it)return;
-  if(!confirm('Delete "'+it.name+'"? Its counts and barcodes will be removed.'))return;
-  try{
-    await window.F.deleteDoc(sd('inventoryItems',id));
-    invItems=invItems.filter(x=>x.id!==id);
-    invSess=invSess.filter(x=>x.id!==id);
-    invReindex();invRenderItems();toast('Deleted');
-  }catch(e){console.error(e);toast('Error deleting');}
-}
-
-// ---- phone camera scanning (reuses the #upcScannerModal pop-up) ----
-// Uses the browser's built-in BarcodeDetector when available (Android Chrome), otherwise a pinned ZXing-C++ (WebAssembly)
-// version of the same API, loaded on demand (iPhone Safari etc.).
-const INV_BD_URL='https://cdn.jsdelivr.net/npm/barcode-detector@3.2.5/dist/iife/ponyfill.js';
-const INV_BD_SRI='sha384-8t95xhsUmHRfwPozqKyHSZVz5xUr9iHGElQJnq82cZ1yjKd2hPXuQeKFMVhtcUJd';
-const INV_BD_FORMATS=['upc_a','upc_e','ean_13','ean_8','code_128','itf'];
-let invCam={target:'inv',running:false,stream:null,timer:null,busy:false,last:'',lastSeen:0,count:0,audio:null};
-function invCamInit(){
-  const ok=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
-  ['invCamBtn','dlCamBtn','invEditCamBtn','invSearchCamBtn'].forEach(id=>{const b=document.getElementById(id);if(b&&ok)b.style.display='';});
-}
-function invLoadBD(){
-  if(window.BarcodeDetectionAPI)return Promise.resolve();
-  return new Promise((res,rej)=>{
-    const s=document.createElement('script');
-    s.src=INV_BD_URL;s.integrity=INV_BD_SRI;s.crossOrigin='anonymous';
-    s.onload=res;s.onerror=()=>{s.remove();rej(new Error('Could not load scanner library'));};
-    document.head.appendChild(s);
-  });
-}
-async function invMakeDetector(){
-  if('BarcodeDetector' in window){
-    try{
-      const sup=await BarcodeDetector.getSupportedFormats(),fmts=INV_BD_FORMATS.filter(f=>sup.includes(f));
-      if(fmts.includes('upc_a')||fmts.includes('ean_13'))return new BarcodeDetector({formats:fmts});
-    }catch(e){}
-  }
-  await invLoadBD();
-  const det=new window.BarcodeDetectionAPI.BarcodeDetector({formats:INV_BD_FORMATS});
-  // the first detect downloads the decoder; do it now so a failure is reported instead of silently never scanning
-  const blank=document.createElement('canvas');blank.width=blank.height=32;
-  await det.detect(blank);
-  return det;
-}
-function invCamStatus(t){const el=document.getElementById('upcStatus');if(el)el.textContent=t;}
-async function invCamOpen(target){
-  if(invCam.running)return;
-  invCam.target=target||'inv';
-  if(!window.isSecureContext){toast('Camera needs a secure (https) page');return;}
-  invCam.running=true;invCam.count=0;invCam.last='';invCam.lastSeen=0;
-  document.getElementById('upcResult').style.display='none';
-  document.getElementById('upcScannerModal').classList.add('open');
-  invCamStatus('Starting camera…');
-  try{
-    try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){invCam.audio=invCam.audio||new AC();if(invCam.audio.resume)invCam.audio.resume();}}catch(e){}
-    const video=document.getElementById('upcVideo');
-    const constraints={video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false};
-    const stream=await navigator.mediaDevices.getUserMedia(constraints);
-    if(!invCam.running){stream.getTracks().forEach(t=>t.stop());return;}
-    invCam.stream=stream;video.srcObject=stream;
-    try{await video.play();}catch(e){}
-    invCamStatus('Loading scanner…');
-    const det=await invMakeDetector();
-    if(!invCam.running||invCam.stream!==stream)return; // closed (or reopened) while loading
-    invCam.busy=false;
-    invCam.timer=setInterval(async()=>{
-      if(invCam.busy||video.readyState<2)return;
-      invCam.busy=true;
-      try{const r=await det.detect(video);if(r.length&&invCam.running&&invCam.stream===stream)invCamHit(r[0].rawValue);}catch(e){}
-      invCam.busy=false;
-    },200);
-    invCamStatus('Point at a barcode');
-  }catch(e){
-    console.error('camera',e);
-    invCamClose();
-    toast(e&&e.name==='NotAllowedError'?'Camera blocked — allow camera access in your browser settings':'Could not start the camera');
-  }
-}
-function invCamHit(raw){
-  const code=String(raw||'').replace(/\D/g,'');
-  if(code.length<6)return;
-  const now=Date.now();
-  const same=code===invCam.last,gap=now-invCam.lastSeen;
-  invCam.last=code;invCam.lastSeen=now;
-  // the same barcode must leave the view (>0.9s gap) before it counts again
-  if(same&&gap<900)return;
-  const hit=invMap[invKey(code)];
-  const tgt=invCam.target;
-  if(tgt==='search'){
-    invCamFeedback();invCamClose();
-    if(hit)invShowCode(code);else{invShowCode(code);invNewOpen(code,'search');}
-    return;
-  }
-  if(tgt==='edit'){
-    invCamFeedback();invCamClose();
-    document.getElementById('invEditCode').value=code;
-    if(invEditCheckCode())document.getElementById('invEditName').focus();
-    return;
-  }
-  if(!hit){invCamClose();invOnBarcode(code,tgt);return;}
-  invCamFeedback();
-  invCam.count++;
-  invRoute(hit.item,hit.pack,tgt);
-  const r=(tgt==='dl'?dlStock:invSess).find(x=>x.id===hit.item.id);
-  document.getElementById('upcResultName').textContent=hit.item.name;
-  document.getElementById('upcResultCode').textContent=(tgt!=='dl'&&invMode==='out')?'Flagged out':(tgt!=='dl'&&invMode==='open')?'Opened — logged':('+1 '+invUnitWord(hit.item,1)+(r?' · total '+r.qty+' '+invUnitWord(hit.item,r.qty):''));
-  document.getElementById('upcResult').style.display='block';
-  invCamStatus('✓ '+invCam.count+' scanned — move the item away to scan another');
-}
-function invCamFeedback(){
-  try{if(navigator.vibrate)navigator.vibrate(50);}catch(e){}
-  try{
-    const a=invCam.audio;if(!a)return;
-    const o=a.createOscillator(),g=a.createGain();
-    o.frequency.value=1000;g.gain.value=0.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.08);
-  }catch(e){}
-}
-function invCamClose(){
-  invCam.running=false;
-  if(invCam.timer){clearInterval(invCam.timer);invCam.timer=null;}
-  if(invCam.stream){invCam.stream.getTracks().forEach(t=>t.stop());invCam.stream=null;}
-  const v=document.getElementById('upcVideo');
-  if(v){try{v.pause();}catch(e){}v.srcObject=null;}
-  const m=document.getElementById('upcScannerModal');if(m)m.classList.remove('open');
-  invRenderSess();invFocus();dlStockRender();
-}
-function closeUpcScanner(){invCamClose();}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&invCam.running)invCamClose();});
-
-// ---- DELIVERY -> INVENTORY (stock received) ----
-let dlStock=[]; // [{id,qty}] scanned on the Deliveries form, applied when the delivery is saved
-async function dlStockInit(){
-  await loadInvItems();
-  invFillCatSelects();invCamInit();dlStockRender();
-}
-function dlStockFocus(){
-  if(window.matchMedia&&matchMedia('(pointer:fine)').matches){const i=document.getElementById('dlStockScan');if(i)i.focus();}
-}
-function dlStockKey(e){
-  if(e.key!=='Enter')return;
-  e.preventDefault();
-  const el=e.target,v=el.value.trim();if(!v)return;
-  if(/^\d{6,}$/.test(v)){el.value='';document.getElementById('dlStockSuggest').innerHTML='';invOnBarcode(v,'dl');return;}
-  const m=invSearch(v);
-  if(m.length)dlStockPick(m[0].id);else toast('No match — scan a barcode to add the item');
-}
-function dlStockInput(){
-  const v=document.getElementById('dlStockScan').value.trim(),box=document.getElementById('dlStockSuggest');
-  if(!v){box.innerHTML='';return;}
-  box.innerHTML=invSearch(v).map(it=>`<button class="inv-sug" onclick="dlStockPick('${it.id}')">${invEsc(it.name)} <span>${invEsc(invCatName(it.category))}</span></button>`).join('');
-}
-function dlStockPick(id){
-  document.getElementById('dlStockScan').value='';document.getElementById('dlStockSuggest').innerHTML='';
-  const it=invItems.find(x=>x.id===id);if(it)dlStockAdd(it,1);
-}
-function dlStockAdd(it,qty){
-  const r=dlStock.find(x=>x.id===it.id);
-  if(r)r.qty+=qty;else dlStock.unshift({id:it.id,qty});
-  dlStockRender();dlStockFocus();
-}
-function dlStockSetQty(id,v){const r=dlStock.find(x=>x.id===id);if(r)r.qty=Math.max(0,parseInt(v)||0);}
-function dlStockRemove(id){dlStock=dlStock.filter(x=>x.id!==id);dlStockRender();dlStockFocus();}
-function dlStockRender(){
-  const el=document.getElementById('dlStockList');if(!el)return;
-  el.innerHTML=dlStock.map(r=>{
-    const it=invItems.find(x=>x.id===r.id);if(!it)return'';
-    return `<div class="irow"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">${invEsc(it.name)}</div><div style="font-size:11px;color:var(--text3)">In stock: ${invTotal(it)} ${invUnitWord(it,invTotal(it))}</div></div><input type="number" class="inv-qty" min="0" value="${r.qty}" oninput="dlStockSetQty('${r.id}',this.value)" /><button class="bdsm" onclick="dlStockRemove('${r.id}')">✕</button></div>`;
-  }).join('');
-}
-// Build the batch that saves the delivery and adds its stock in one atomic write
-async function dlSaveWithStock(payload,rows){
-  const b=window.F.writeBatch(window.db);
-  const dref=window.F.doc(sc('deliveries'));
-  b.set(dref,{...payload,stock:rows.map(r=>({id:r.id,name:r.name,qty:r.qty})),stockApplied:true});
-  const touched=[];
-  rows.forEach(r=>{
-    const it=invItems.find(x=>x.id===r.id);if(!it)return;
-    const before=Number(it.back)||0;
-    const upd={back:window.F.increment(r.qty)};
-    if(it.out)upd.out=false;
-    b.update(sd('inventoryItems',r.id),upd);
-    b.set(window.F.doc(sc('inventoryLog')),{...invLogEntry(it,'receive','back',r.qty,before,before+r.qty),deliveryId:dref.id,vendor:payload.vendor,invoice:payload.invoiceNumber||''});
-    touched.push({it,after:before+r.qty});
-  });
-  await b.commit();
-  touched.forEach(t=>{t.it.back=t.after;t.it.out=false;});
-}
-
-// ---- OPEN CASE / CARTON LOG ----
-// Opening a case or carton takes 1 off stock (the `back` field, or a leftover `front` quantity) and writes an 'open' entry to inventoryLog.
-async function invOpenCarton(it){
-  const f0=Number(it.front)||0,b0=Number(it.back)||0;
-  let loc='back',before=b0,warn=false;
-  if(b0>0){loc='back';before=b0;}
-  else if(f0>0){loc='front';before=f0;}
-  else{warn=true;before=0;}   // nothing on file — still log it, flagged for the operator
-  const after=warn?0:before-1,date=localDate();
-  try{
-    const logRef=window.F.doc(sc('inventoryLog'));
-    const b=window.F.writeBatch(window.db);
-    if(!warn)b.update(sd('inventoryItems',it.id),{[loc]:window.F.increment(-1)});
-    b.set(logRef,{...invLogEntry(it,'open',loc,1,before,after),month:date.slice(0,7),warn,undone:false});
-    await b.commit();
-    if(!warn)it[loc]=after;
-    invOpenLog.unshift({logId:logRef.id,itemId:it.id,name:it.name||'',loc,warn,undone:false,time:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})});
-    toast(warn?'⚠ Logged — but stock showed 0 '+invUnitWord(it,0)+', count may be off':'📦 '+it.name+' — '+invUnitWord(it,1)+' opened ('+invTotal(it)+' left)');
-    invRenderSess();
-    if(CU&&CU.role==='operator')invOpenedBadge();
-  }catch(e){console.error(e);toast('Error logging it — try again');}
-}
-async function invUndoOpen(logId){
-  const r=invOpenLog.find(x=>x.logId===logId);if(!r||r.undone)return;
-  const it=invItems.find(x=>x.id===r.itemId);
-  try{
-    const b=window.F.writeBatch(window.db);
-    if(it&&!r.warn)b.update(sd('inventoryItems',it.id),{[r.loc]:window.F.increment(1)});
-    b.update(sd('inventoryLog',logId),{undone:true,undoneBy:(CU&&CU.name)||'',undoneDate:localDate()});
-    await b.commit();
-    if(it&&!r.warn)it[r.loc]=(Number(it[r.loc])||0)+1;
-    r.undone=true;toast('Undone');invRenderSess();
-    if(CU&&CU.role==='operator')invOpenedBadge();
-  }catch(e){console.error(e);toast('Error');}
-}
-async function invOpenedQuery(month){
-  const snap=await window.F.getDocs(window.F.query(sc('inventoryLog'),window.F.where('type','==','open'),window.F.where('month','==',month)));
-  return snap.docs.map(d=>({id:d.id,...d.data()}));
-}
-async function invOpenedBadge(){
-  const el=document.getElementById('invOpenedCnt');if(!el)return;
-  try{
-    const today=localDate();
-    const n=(await invOpenedQuery(today.slice(0,7))).filter(r=>r.date===today&&!r.undone).length;
-    el.style.display=n?'inline-flex':'none';el.textContent=n;
-  }catch(e){}
-}
-// ---- MONTHLY TOTALS (received + opened) ----
-let invTotKind='opened', invTotData=null, invTotSeq=0;
-// Received = every 'receive' log entry dated in the month (Scan -> Receive and delivery logs).
-// A receipt is struck out if its delivery was later deleted and the stock removed again.
-async function invReceivedQuery(month){
-  const F=window.F;
-  const [inMonth,removed]=await Promise.all([
-    F.getDocs(F.query(sc('inventoryLog'),F.where('date','>=',month+'-01'),F.where('date','<=',month+'-31'))),
-    F.getDocs(F.query(sc('inventoryLog'),F.where('note','==','delivery deleted')))
-  ]);
-  const gone=new Set(removed.docs.map(d=>{const r=d.data();return r.deliveryId+'|'+r.itemId;}));
-  return inMonth.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.type==='receive')
-    .map(r=>({...r,undone:!!(r.undone||(r.deliveryId&&gone.has(r.deliveryId+'|'+r.itemId)))}));
-}
-// older log entries have no `cat`, so fall back to the item's current category
-function invRowCat(r){if(r.cat)return r.cat;const it=invItems.find(x=>x.id===r.itemId);return it?it.category:'';}
-function invRowQty(r){return Number(r.qty)||1;}
-function invUnitTotals(rows){
-  let cartons=0,cases=0;
-  rows.forEach(r=>{if(invRowCat(r)==='cigs')cartons+=invRowQty(r);else cases+=invRowQty(r);});
-  return {total:cartons+cases,cartons,cases};
-}
-async function loadInvOpened(){
-  const mEl=document.getElementById('invOpenedMonth');if(!mEl)return;
-  if(!mEl.value)mEl.value=localDate().slice(0,7);
-  const list=document.getElementById('invOpenedList'),sum=document.getElementById('invOpenedSummary'),tiles=document.getElementById('invTotTiles');
-  const seq=++invTotSeq;
-  invTotData=null;
-  list.innerHTML='<div class="empty">Loading…</div>';sum.innerHTML='';tiles.innerHTML='';
-  try{
-    const [received,opened]=await Promise.all([invReceivedQuery(mEl.value),invOpenedQuery(mEl.value)]);
-    if(seq!==invTotSeq)return; // a newer month was picked while this one was loading
-    invTotData={received,opened};
-    invRenderTotals();
-  }catch(e){console.error(e);if(seq===invTotSeq)list.innerHTML='<div class="empty">Error loading log</div>';}
-}
-function invTotShow(kind){invTotKind=kind;invRenderTotals();}
-function invRenderTotals(){
-  if(!invTotData)return;
-  const list=document.getElementById('invOpenedList'),sum=document.getElementById('invOpenedSummary'),tiles=document.getElementById('invTotTiles');
-  const plural=(n,w)=>n+' '+w+(n===1?'':'s');
-  tiles.innerHTML=[['received','Received'],['opened','Opened']].map(([k,l])=>{
-    const t=invUnitTotals(invTotData[k].filter(r=>!r.undone)),on=invTotKind===k;
-    return `<button type="button" aria-pressed="${on}" onclick="invTotShow('${k}')" style="text-align:left;cursor:pointer;font-family:inherit;border-radius:var(--r);padding:12px;background:${on?'var(--blue-light)':'var(--bg2)'};border:1px solid ${on?'var(--blue)':'var(--border)'}">
-      <div style="font-size:13px;color:var(--text2)">Total ${l.toLowerCase()}</div>
-      <div style="font-size:24px;font-weight:700;color:var(--text)">${t.total}</div>
-      <div style="font-size:12px;color:var(--text2)">${plural(t.cartons,'carton')} · ${plural(t.cases,'case')}</div>
-    </button>`;
-  }).join('');
-  const kind=invTotKind;
-  const rows=invTotData[kind].slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(((b.ts&&b.ts.seconds)||0)-((a.ts&&a.ts.seconds)||0)));
-  const live=rows.filter(r=>!r.undone);
-  sum.innerHTML='';
-  if(!rows.length){list.innerHTML=`<div class="empty"><div class="ei">📦</div>Nothing ${kind} this month</div>`;return;}
-  const tally=key=>{const m={};live.forEach(r=>{const k=r[key]||'Unknown';m[k]=(m[k]||0)+invRowQty(r);});return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
-  const warns=live.filter(r=>r.warn).length;
-  if(live.length)sum.innerHTML=`<div style="background:var(--bg2);border-radius:var(--r);padding:12px;margin-bottom:12px">
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${tally('name').map(([k,v])=>`<span class="badge bblu">${invEsc(k)}: ${v}</span>`).join('')}</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap">${tally('by').map(([k,v])=>`<span class="badge" style="background:var(--bg);color:var(--text2);border:1px solid var(--border)">${invEsc(k)}: ${v}</span>`).join('')}</div>
-    ${warns?`<div style="font-size:12px;color:var(--amber);margin-top:8px">⚠ ${warns} opened while the count showed 0 — the stock count may be off</div>`:''}
-  </div>`;
-  const days=[...new Set(rows.map(r=>r.date))];
-  list.innerHTML=days.map(d=>{
-    const day=rows.filter(r=>r.date===d),n=invUnitTotals(day.filter(r=>!r.undone)).total;
-    const lbl=new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-    return `<div class="inv-cat">${lbl} · ${n} ${kind}</div>`+day.map(r=>{
-      const t=(r.ts&&r.ts.toDate)?r.ts.toDate().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'';
-      const from=r.vendor?' · '+invEsc(r.vendor)+(r.invoice?' #'+invEsc(r.invoice):''):'';
-      const gone=r.undone?((kind==='opened'||!r.deliveryId)?' · undone by '+invEsc(r.undoneBy||'?'):' · delivery deleted'):'';
-      const undo=(kind==='received'&&!r.undone&&!r.deliveryId)?`<button class="bsm" style="margin-left:8px" onclick="invUndoReceive('${r.id}')">Undo</button>`:'';
-      const q=invRowQty(r),qty=kind==='received'?`<span class="badge bblu">${q} ${invUnitWord({category:invRowCat(r)},q)}</span>`:'';
-      return `<div class="irow"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;${r.undone?'text-decoration:line-through;color:var(--text3)':''}">${invEsc(r.name)}</div><div style="font-size:12px;color:var(--text3)">${invEsc(r.by||'Unknown')}${t?' · '+t:''}${from}${gone}</div></div>${r.warn&&!r.undone?'<span class="badge" style="background:var(--amber-light);color:var(--amber)">stock was 0</span>':''}${r.undone?'':qty}${undo}</div>`;
-    }).join('');
-  }).join('');
-}
-
-// ---- order list ----
-function invOrderRows(){
-  return invItems.filter(it=>invStatus(it)!=='ok').map(it=>({it,need:invOrderQty(it)}))
-    .sort((a,b)=>(invCatRank(a.it.category)-invCatRank(b.it.category))||((b.it.out?1:0)-(a.it.out?1:0))||(a.it.name||'').localeCompare(b.it.name||''));
-}
-function invRenderOrder(){
-  const el=document.getElementById('invOrderList');if(!el)return;
-  const rows=invOrderRows();
-  if(!rows.length){el.innerHTML='<div class="empty"><div class="ei">✓</div>Nothing to order right now</div>';return;}
-  const cats=[...new Set(rows.map(r=>r.it.category||'other'))];
-  el.innerHTML=cats.map(c=>`<div class="inv-cat">${invEsc(invCatName(c))}</div>`+rows.filter(r=>(r.it.category||'other')===c).map(r=>{
-    const it=r.it,tot=invTotal(it);
-    const badge=it.out?'<span class="badge bred">Out</span>':'<span class="badge" style="background:var(--amber-light);color:var(--amber)">Low</span>';
-    let right;
-    if(r.need>0)right=`<div style="font-size:18px;font-weight:700;color:var(--text)">${r.need}</div><div style="font-size:10px;color:var(--text3)">${invUnitWord(it,r.need)} to order</div>`;
-    else right='<div style="font-size:12px;color:var(--text3)">no order</div>';
-    const note=(tot>0&&it.out)?`<div style="font-size:12px;color:var(--amber);margin-top:2px">📦 ${tot} ${invUnitWord(it,tot)} still on file — check before ordering</div>`:(!Number(it.par)?'<div style="font-size:12px;color:var(--text3);margin-top:2px">Set a par level to get an order quantity</div>':'');
-    return `<div class="irow"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">${invEsc(it.name)} ${badge}</div><div style="font-size:12px;color:var(--text3)">In stock: ${tot} ${invUnitWord(it,tot)}${Number(it.par)?' · Par '+Number(it.par):''}</div>${note}</div><div style="text-align:right;flex-shrink:0">${right}</div></div>`;
-  }).join('')).join('');
-}
-function invCopyOrder(){
-  const rows=invOrderRows().filter(r=>r.need>0);
-  if(!rows.length){toast('Nothing to copy');return;}
-  const cats=[...new Set(rows.map(r=>r.it.category||'other'))];
-  const txt=cats.map(c=>invCatName(c)+':\n'+rows.filter(r=>(r.it.category||'other')===c).map(r=>'- '+r.it.name+': '+r.need+' '+invUnitWord(r.it,r.need)).join('\n')).join('\n\n');
-  navigator.clipboard.writeText(txt).then(()=>toast('✓ Order list copied')).catch(()=>{prompt('Copy this order list:',txt);});
 }
 
 // ---- TO-DO ----
@@ -8861,7 +7652,6 @@ async function initDeliveries(){
   }
   await loadDlCategories();
   await loadDlVendors();
-  dlStockInit();
   loadDeliveries();
 }
 
@@ -9162,13 +7952,9 @@ async function submitDelivery(){
       employee: CU.name,
       timestamp: window.F.serverTimestamp()
     };
-    // Items scanned into "Add to inventory" are saved atomically with the delivery
-    const stockRows=dlStock.filter(r=>r.qty>0).map(r=>{const it=invItems.find(x=>x.id===r.id);return it?{id:it.id,name:it.name,qty:r.qty}:null;}).filter(Boolean);
-    if(stockRows.length)await dlSaveWithStock(dlPayload,stockRows);
-    else await window.F.addDoc(sc('deliveries'),dlPayload);
-    dlStock=[];dlStockRender();
+    await window.F.addDoc(sc('deliveries'),dlPayload);
 
-    toast(stockRows.length?'✓ Delivery logged — '+stockRows.length+' item'+(stockRows.length>1?'s':'')+' added to inventory':'✓ Delivery logged!');
+    toast('✓ Delivery logged!');
     // Reset form
     ['del-invnum','del-amount','del-items','del-notes','del-due'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
     document.getElementById('del-vendor-sel').value='';
@@ -9284,7 +8070,6 @@ async function loadDeliveries(){
               ${dueLabel}
             </div>
             ${x.items?`<div style="font-size:12px;color:var(--text2);margin-bottom:2px;line-height:1.4">${x.items.substring(0,120)}${x.items.length>120?'...':''}</div>`:''}
-            ${(x.stock&&x.stock.length)?`<div style="font-size:11px;color:var(--green);margin-bottom:2px;line-height:1.4">📦 Added to inventory: ${x.stock.map(s=>invEsc(s.name)+' ×'+s.qty).join(', ').substring(0,140)}</div>`:''}
             <div style="font-size:11px;color:var(--text3)">via ${x.payment||'check'}${x.paidDate?` · paid ${new Date(x.paidDate+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}`:''} · logged by ${x.employee||'Unknown'}</div>
             ${x.notes?`<div style="font-size:11px;color:var(--text3);margin-top:2px">📝 ${x.notes}</div>`:''}
             ${isPending?`<button onclick="markDeliveryPaid('${x.id}')" style="margin-top:7px;background:var(--green);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer">✓ Mark as paid</button>`:''}
@@ -9302,28 +8087,8 @@ async function loadDeliveries(){
 async function deleteDelivery(id){
   if(!confirm('Delete this delivery log?')) return;
   try{
-    // If this delivery added stock, offer to take that stock back out in the same write
-    let rows=[];
-    try{const s=await window.F.getDoc(sd('deliveries',id));const d=s.exists()?s.data():null;if(d&&d.stockApplied&&Array.isArray(d.stock))rows=d.stock;}catch(e){}
-    let reverse=false;
-    if(rows.length){
-      reverse=confirm('This delivery added '+rows.length+' item'+(rows.length>1?'s':'')+' to inventory.\n\nOK = also remove that stock again\nCancel = delete the log but keep the stock');
-      if(reverse)await loadInvItems();
-    }
-    const b=window.F.writeBatch(window.db);
-    b.delete(sd('deliveries',id));
-    let n=0;
-    if(reverse)rows.forEach(r=>{
-      const it=invItems.find(x=>x.id===r.id);if(!it)return;
-      const before=Number(it.back)||0,after=Math.max(0,before-r.qty);
-      const upd={back:after};
-      if(invTotal(it)-before+after<=0){upd.out=true;upd.outAt=localDate();upd.outBy=(CU&&CU.name)||'';}
-      b.update(sd('inventoryItems',it.id),upd);
-      b.set(window.F.doc(sc('inventoryLog')),{...invLogEntry(it,'adjust','back',-(before-after),before,after),deliveryId:id,note:'delivery deleted'});
-      n++;
-    });
-    await b.commit();
-    toast(n?'Deleted — stock removed from '+n+' item'+(n>1?'s':''):'Deleted');
+    await window.F.deleteDoc(sd('deliveries',id));
+    toast('Deleted');
     loadDeliveries();
   }catch(e){ console.error(e);toast('Error deleting'); }
 }
